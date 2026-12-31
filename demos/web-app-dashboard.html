@@ -74,6 +74,8 @@
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .demo-btn:hover { background: var(--surface-alt); }
     .demo-btn--accent { background: var(--accent); border-color: var(--accent); color: #052E16; }
@@ -117,6 +119,7 @@
       font-size: 11.5px;
       cursor: pointer;
     }
+    .fbtn[aria-pressed="true"],
     .fbtn.active {
       background: rgba(34, 197, 94, 0.14);
       border-color: rgba(34, 197, 94, 0.4);
@@ -166,7 +169,7 @@
       </div>
       <div class="demo-bar-actions">
         <a href="../#services" class="demo-btn">&larr; Back to TEJ.</a>
-        <a href="../#contact" class="demo-btn demo-btn--accent">Scope a Web App</a>
+        <a href="../?service=Web%20Applications%20%26%20Software#contact" class="demo-btn demo-btn--accent">Scope a Web App</a>
       </div>
     </div>
   </div>
@@ -191,10 +194,10 @@
       <div class="panel-head">
         <strong style="font-size:14.5px;">Recent Enquiries (Sample)</strong>
         <div class="filters" role="group" aria-label="Filter enquiries by status">
-          <button type="button" class="fbtn active" data-filter="all">All</button>
-          <button type="button" class="fbtn" data-filter="new">New</button>
-          <button type="button" class="fbtn" data-filter="pending">Follow-up</button>
-          <button type="button" class="fbtn" data-filter="done">Confirmed</button>
+          <button type="button" class="fbtn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="fbtn" data-filter="new" aria-pressed="false">New</button>
+          <button type="button" class="fbtn" data-filter="pending" aria-pressed="false">Follow-up</button>
+          <button type="button" class="fbtn" data-filter="done" aria-pressed="false">Confirmed</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -236,17 +239,23 @@
       const tbody = document.getElementById('rows');
       tbody.innerHTML = '';
       const visible = filter === 'all' ? items : items.filter((i) => i.status === filter);
-      visible.forEach((item) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><strong>${item.name}</strong></td>
-          <td style="color:var(--muted)">${item.source}</td>
-          <td>${item.request}</td>
-          <td><span class="status s-${item.status}">${LABEL[item.status]}</span></td>
-          <td><button type="button" class="demo-btn" data-id="${item.id}" style="padding:5px 10px;font-size:12px;">Mark ${LABEL[NEXT[item.status]]}</button></td>
-        `;
-        tbody.appendChild(tr);
-      });
+      if (visible.length === 0) {
+        const empty = document.createElement('tr');
+        empty.innerHTML = '<td colspan="5" style="text-align:center;color:var(--muted);padding:28px 20px;">No enquiries match this filter.</td>';
+        tbody.appendChild(empty);
+      } else {
+        visible.forEach((item) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${item.name}</strong></td>
+            <td style="color:var(--muted)">${item.source}</td>
+            <td>${item.request}</td>
+            <td><span class="status s-${item.status}">${LABEL[item.status]}</span></td>
+            <td><button type="button" class="demo-btn" data-id="${item.id}" style="padding:5px 10px;font-size:12px;">Mark ${LABEL[NEXT[item.status]]}</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
       document.getElementById('stat-total').textContent = items.length;
       document.getElementById('stat-new').textContent = items.filter((i) => i.status === 'new').length;
       document.getElementById('stat-pending').textContent = items.filter((i) => i.status === 'pending').length;
@@ -263,19 +272,23 @@
       }
     });
 
-    document.querySelectorAll('.fbtn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filter = btn.dataset.filter;
-        document.querySelectorAll('.fbtn').forEach((b) => b.classList.toggle('active', b === btn));
-        render();
+    const setActiveFilter = (next) => {
+      filter = next;
+      document.querySelectorAll('.fbtn').forEach((b) => {
+        const active = b.dataset.filter === filter;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
+      render();
+    };
+
+    document.querySelectorAll('.fbtn').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter));
     });
 
     document.getElementById('reset-btn').addEventListener('click', () => {
       items = INITIAL.map((x) => ({ ...x }));
-      filter = 'all';
-      document.querySelectorAll('.fbtn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
-      render();
+      setActiveFilter('all');
     });
 
     render();

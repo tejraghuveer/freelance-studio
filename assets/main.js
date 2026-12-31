@@ -25,8 +25,8 @@
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     mobileMenu.hidden = !open;
-    if (iconOpen) iconOpen.hidden = open;
-    if (iconClose) iconClose.hidden = !open;
+    if (iconOpen) iconOpen.toggleAttribute('hidden', open);
+    if (iconClose) iconClose.toggleAttribute('hidden', !open);
     document.body.style.overflow = open ? 'hidden' : '';
   };
 
@@ -54,24 +54,24 @@
 
   /* ---------- Active Nav Highlight ---------- */
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  const navTargets = new Set(navLinks.map((link) => link.getAttribute('href')));
+  const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
 
-  if ('IntersectionObserver' in window && sections.length) {
+  if ('IntersectionObserver' in window && trackedSections.length) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = `#${entry.target.id}`;
+          const activeHref = navTargets.has(id) ? id : '';
           navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === id);
+            link.classList.toggle('active', Boolean(activeHref) && link.getAttribute('href') === activeHref);
           });
         });
       },
       { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
     );
-    sections.forEach((section) => observer.observe(section));
+    trackedSections.forEach((section) => observer.observe(section));
   }
 
   /* ---------- Project Filters ---------- */
@@ -104,14 +104,30 @@
 
   /* ---------- Pre-select Service / Package in Enquiry Form ---------- */
   const serviceSelect = document.getElementById('enquiry-service');
+  const setServiceOption = (value) => {
+    if (!serviceSelect || !value) return false;
+    const match = Array.from(serviceSelect.options).find((opt) => opt.value === value);
+    if (match) {
+      serviceSelect.value = match.value;
+      return true;
+    }
+    return false;
+  };
+
+  // Support ?service=... handoff from demo pages
+  const params = new URLSearchParams(window.location.search);
+  const serviceParam = params.get('service');
+  if (serviceParam) {
+    setServiceOption(serviceParam);
+  }
+
   document.querySelectorAll('[data-select-service]').forEach((el) => {
     el.addEventListener('click', () => {
       const value = el.getAttribute('data-select-service');
-      if (serviceSelect && value) {
-        serviceSelect.value = value;
-      }
+      setServiceOption(value);
+      const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       const messageField = document.getElementById('enquiry-message');
-      if (messageField && !messageField.value.trim()) {
+      if (!isTouch && messageField && !messageField.value.trim()) {
         messageField.focus({ preventScroll: true });
       }
     });
@@ -291,8 +307,13 @@
       /* Real endpoint submission when configured */
       if (CONFIG.formEndpoint) {
         submitBtn.disabled = true;
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Sending...';
+        const submitLabel = submitBtn.querySelector('.btn-label');
+        const originalText = submitLabel ? submitLabel.textContent : submitBtn.textContent;
+        if (submitLabel) {
+          submitLabel.textContent = 'Sending...';
+        } else {
+          submitBtn.textContent = 'Sending...';
+        }
         try {
           const response = await fetch(CONFIG.formEndpoint, {
             method: 'POST',
@@ -322,7 +343,11 @@
           );
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
+          if (submitLabel) {
+            submitLabel.textContent = originalText;
+          } else {
+            submitBtn.textContent = originalText;
+          }
         }
         return;
       }

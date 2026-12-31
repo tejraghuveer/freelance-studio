@@ -13,7 +13,7 @@
   --accent-border: rgba(34, 197, 94, 0.35);
   --text: #F1F5F9;
   --text-muted: #A9B1BD;
-  --text-dim: #7C8798;
+  --text-dim: #8793A5;
   --border: #29313D;
   --border-strong: #374151;
   --danger: #F87171;
@@ -72,6 +72,10 @@ body {
 img, svg {
   display: block;
   max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 a {
@@ -154,16 +158,16 @@ ul, ol {
 }
 
 section {
-  padding: 56px 0;
+  padding: 48px 0;
   position: relative;
 }
 
 @media (min-width: 768px) {
-  section { padding: 72px 0; }
+  section { padding: 62px 0; }
 }
 
 @media (min-width: 1024px) {
-  section { padding: 84px 0; }
+  section { padding: 72px 0; }
 }
 
 .section-alt {
@@ -387,7 +391,7 @@ section {
   position: fixed;
   inset: var(--nav-h) 0 0 0;
   z-index: 95;
-  background: rgba(11, 13, 18, 0.98);
+  background: var(--bg);
   padding: 24px 20px 40px;
   display: flex;
   flex-direction: column;
@@ -435,7 +439,7 @@ section {
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 56px 0 72px;
+  padding: 44px 0 56px;
   border-bottom: 1px solid var(--border);
   background:
     radial-gradient(640px circle at 12% 10%, rgba(34, 197, 94, 0.06), transparent 60%),
@@ -443,11 +447,11 @@ section {
 }
 
 @media (min-width: 768px) {
-  .hero { padding: 76px 0 92px; }
+  .hero { padding: 60px 0 72px; }
 }
 
 @media (min-width: 1024px) {
-  .hero { padding: 92px 0 108px; }
+  .hero { padding: 72px 0 84px; }
 }
 
 .hero-grid {
@@ -466,18 +470,37 @@ section {
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
+  gap: 8px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  max-width: 100%;
+}
+
+@media (max-width: 420px) {
+  .hero-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    padding: 5px 9px;
+    gap: 6px;
+  }
 }
 
 .status-dot {
@@ -581,6 +604,10 @@ section {
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--text-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .panel-status {
@@ -590,6 +617,8 @@ section {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .panel-body {
@@ -790,12 +819,12 @@ section {
 
 .service-foot {
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  flex-wrap: wrap;
 }
 
 .service-price {
@@ -813,6 +842,8 @@ section {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: 8px;
 }
 
