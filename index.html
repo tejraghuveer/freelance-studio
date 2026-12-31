@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Tej, Rajahmundry B.Tech student — small businesses kosam Telugu + English AI enquiry assistant. Customers ki instant answers, serious enquiries owner ki peru + number tho." />
+<link rel="icon" href="data:," />
+<title>Tej — AI Enquiry Assistant for Small Businesses, Rajahmundry</title>
+<style>
+  :root{
+    --bg:#f4f8f5;
+    --surface:#ffffff;
+    --ink:#14231b;
+    --muted:#4c5f55;
+    --line:#dce8df;
+    --green:#128c4b;
+    --green-dark:#0b6b38;
+    --green-soft:#e3f4e9;
+    --wa:#25d366;
+    --amber:#b45309;
+    --amber-soft:#fef3e2;
+    --blue:#2456c8; --blue-soft:#e8eefc;
+    --teal:#0e7c86; --teal-soft:#e2f3f4;
+    --rose:#c2437b; --rose-soft:#fbe9f1;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(20,60,38,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.55;
+    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    -webkit-font-smoothing:antialiased;
+  }
+  @media(min-width:760px){ body{padding-bottom:0} }
+  a{color:var(--green-dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:13px 24px;border-radius:999px;
+    font-weight:700;font-size:16.5px;text-decoration:none;border:2px solid transparent;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green-dark)}
+  .btn svg{flex:none}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(180deg,#eaf5ee 0%,var(--bg) 100%);padding:34px 0 46px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+    font-size:14px;font-weight:600;color:var(--green-dark);
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--wa)}
+  .hero-grid{display:grid;gap:34px;margin-top:20px}
+  @media(min-width:900px){ .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center} }
+  .hero h1{font-size:clamp(32px,6.4vw,52px);font-weight:800}
+  .hero h1 .hl{color:var(--green-dark)}
+  .hero .intro{margin-top:16px;font-size:18.5px;color:var(--muted);max-width:34em}
+  .hero .intro strong{color:var(--ink)}
+  .promise{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
+  .promise li{display:flex;gap:11px;align-items:flex-start;font-size:16.5px}
+  .tick{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-soft);
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .cta-note{margin-top:13px;font-size:14.5px;color:var(--muted)}
+
+  /* chat mock */
+  .phone{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:18px;max-width:430px;width:100%;margin:0 auto;
+  }
+  .phone-head{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;
+  }
+  .phone-head .name{font-weight:700;font-size:16px;line-height:1.25}
+  .phone-head .sub{font-size:13.5px;color:var(--green-dark);font-weight:600}
+  .chat{display:grid;gap:10px;padding-top:15px}
+  .bubble{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.45}
+  .bubble .when{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;text-align:right}
+  .bubble.customer{background:#eef2ef;border-bottom-left-radius:5px;justify-self:start}
+  .bubble.assistant{background:var(--green-soft);border-bottom-right-radius:5px;justify-self:end}
+  .owner-card{
+    margin-top:15px;background:#fff8ec;border:1px solid #f3dfba;border-radius:16px;padding:14px 16px;
+  }
+  .owner-card .tag{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+  .owner-card p{font-size:15.5px;margin-top:5px}
+  .owner-card strong{color:var(--ink)}
+  .sample-note{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:52px 0}
+  .sec-head{max-width:42em}
+  .sec-head h2{font-size:clamp(26px,4.6vw,36px);font-weight:800}
+  .sec-head p{margin-top:10px;color:var(--muted);font-size:17px}
+
+  /* problem */
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .chip{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:8px 15px;font-size:15px;color:var(--muted);
+  }
+  .problem-grid{display:grid;gap:14px;margin-top:26px}
+  @media(min-width:760px){ .problem-grid{grid-template-columns:repeat(3,1fr)} }
+  .problem{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  }
+  .problem .num{
+    width:34px;height:34px;border-radius:10px;background:var(--amber-soft);color:var(--amber);
+    display:grid;place-items:center;font-weight:800;font-size:16px;margin-bottom:13px;
+  }
+  .problem h3{font-size:18.5px;margin-bottom:7px}
+  .problem p{color:var(--muted);font-size:15.5px}
+  .problem-close{
+    margin-top:22px;background:var(--green-soft);border-radius:var(--radius);
+    padding:18px 22px;font-size:17px;
+  }
+  .problem-close strong{color:var(--green-dark)}
+
+  /* demos */
+  #demos{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .demo-grid{display:grid;gap:16px;margin-top:28px}
+  @media(min-width:860px){ .demo-grid{grid-template-columns:repeat(3,1fr)} }
+  .demo{
+    border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;
+    background:var(--surface);
+  }
+  .demo .icon{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px;
+  }
+  .demo.coaching .icon{background:var(--blue-soft);color:var(--blue)}
+  .demo.clinic .icon{background:var(--teal-soft);color:var(--teal)}
+  .demo.salon .icon{background:var(--rose-soft);color:var(--rose)}
+  .demo h3{font-size:21px}
+  .demo .for{color:var(--muted);font-size:15.5px;margin-top:6px}
+  .demo .asks{margin-top:16px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .demo ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:7px}
+  .demo ul li{
+    background:var(--bg);border-radius:11px;padding:8px 13px;font-size:15px;
+  }
+  .demo .clinic-note{
+    margin-top:14px;background:var(--teal-soft);border-radius:11px;
+    padding:10px 13px;font-size:14px;color:var(--ink);
+  }
+  .demo .spacer{flex:1}
+  .demo .btn{width:100%;margin-top:20px}
+  .demo.coaching .btn{background:var(--blue);color:#fff}
+  .demo.clinic .btn{background:var(--teal);color:#fff}
+  .demo.salon .btn{background:var(--rose);color:#fff}
+  .demo .btn:hover{filter:brightness(.92)}
+  .demo-note{margin-top:18px;font-size:14.5px;color:var(--muted);text-align:center}
+
+  /* packages */
+  .pack-grid{display:grid;gap:16px;margin-top:28px;align-items:stretch}
+  @media(min-width:900px){ .pack-grid{grid-template-columns:repeat(3,1fr)} }
+  .pack{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:22px;
+    padding:26px 24px;display:flex;flex-direction:column;position:relative;
+  }
+  .pack.recommended{border-color:var(--green);box-shadow:var(--shadow)}
+  .rec-badge{
+    position:absolute;top:-14px;left:24px;background:var(--green);color:#fff;
+    font-size:13px;font-weight:800;padding:5px 13px;border-radius:999px;letter-spacing:.02em;
+  }
+  .pack h3{font-size:19px}
+  .pack .who{color:var(--muted);font-size:15px;margin-top:5px;min-height:2.6em}
+  .price{margin-top:16px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .price .amt{font-size:38px;font-weight:800;letter-spacing:-.02em}
+  .price .per{color:var(--muted);font-size:15px;font-weight:600}
+  .pack ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15.5px}
+  .pack ul li{display:flex;gap:10px;align-items:flex-start}
+  .pack ul .tick{width:21px;height:21px}
+  .pack .spacer{flex:1}
+  .pack .btn{width:100%;margin-top:22px}
+  .terms{
+    margin-top:24px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 24px;display:grid;gap:9px;font-size:15.5px;color:var(--muted);
+  }
+  .terms strong{color:var(--ink)}
+  .terms p{display:flex;gap:10px}
+  .terms .mark{flex:none;color:var(--green-dark);font-weight:800}
+
+  /* also services */
+  .svc-grid{display:grid;gap:14px;margin-top:28px}
+  @media(min-width:760px){ .svc-grid{grid-template-columns:repeat(2,1fr)} }
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:6px;
+  }
+  .svc h3{font-size:19px}
+  .svc p{color:var(--muted);font-size:15.5px}
+  .svc .from{margin-top:auto;padding-top:12px;font-weight:800;color:var(--green-dark);font-size:17px}
+  .svc .from span{color:var(--muted);font-weight:600;font-size:14px}
+  .svc-note{
+    margin-top:18px;background:var(--green-soft);border-radius:var(--radius);
+    padding:16px 20px;font-size:15.5px;
+  }
+  .svc-note strong{color:var(--green-dark)}
+
+  /* process */
+  #process{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;gap:0;margin-top:30px}
+  @media(min-width:860px){ .steps{grid-template-columns:repeat(4,1fr);gap:16px} }
+  .step{position:relative;padding:0 0 26px 58px}
+  @media(min-width:860px){ .step{padding:0} }
+  .step .n{
+    position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;
+    background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;
+  }
+  @media(min-width:860px){ .step .n{position:static;margin-bottom:14px} }
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:20px;top:48px;bottom:2px;width:2px;background:var(--line);
+  }
+  @media(min-width:860px){ .step::before{display:none} }
+  .step .day{font-size:13.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green-dark)}
+  .step h3{font-size:18.5px;margin:4px 0 6px}
+  .step p{color:var(--muted);font-size:15.5px}
+
+  /* trust */
+  .trust-grid{display:grid;gap:16px;margin-top:28px}
+  @media(min-width:860px){ .trust-grid{grid-template-columns:1fr 1fr} }
+  .trust{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px;
+  }
+  .trust h3{font-size:20px}
+  .trust p{color:var(--muted);font-size:15.5px;margin-top:8px}
+  .trust .btn{margin-top:18px;min-height:48px;padding:11px 20px;font-size:15.5px}
+  .honest{
+    margin-top:16px;background:var(--amber-soft);border:1px solid #f3dfba;border-radius:var(--radius);
+    padding:20px 24px;font-size:16px;
+  }
+  .honest strong{color:var(--amber)}
+  .identity{
+    margin-top:28px;background:var(--surface);border:1px solid var(--line);
+    border-radius:22px;padding:26px 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  }
+  .identity img{
+    width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;
+    border:3px solid var(--green-soft);
+  }
+  .identity .who{min-width:min(100%,280px);flex:1}
+  .identity h3{font-size:22px}
+  .identity .role{color:var(--green-dark);font-weight:700;font-size:15.5px;margin-top:3px}
+  .identity p{color:var(--muted);font-size:15.5px;margin-top:9px;max-width:38em}
+  .identity .btn{margin-top:16px;min-height:48px;padding:11px 20px;font-size:15.5px}
+
+  /* faq */
+  .faq-list{margin-top:26px;display:grid;gap:11px;max-width:780px}
+  details{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px;
+  }
+  summary{
+    cursor:pointer;font-weight:700;font-size:16.5px;padding:17px 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{
+    flex:none;width:28px;height:28px;border-radius:50%;background:var(--green-soft);
+    color:var(--green-dark);display:grid;place-items:center;font-size:19px;font-weight:700;
+    transition:transform .18s ease;
+  }
+  details[open] summary .plus{transform:rotate(45deg)}
+  details .ans{padding:0 0 18px;color:var(--muted);font-size:15.5px}
+  details .ans strong{color:var(--ink)}
+
+  /* contact */
+  .contact{
+    background:var(--green-dark);color:#fff;border-radius:26px;padding:38px 26px;text-align:center;
+  }
+  @media(min-width:760px){ .contact{padding:50px 40px} }
+  .contact h2{font-size:clamp(26px,4.6vw,36px);font-weight:800}
+  .contact p{margin:13px auto 0;max-width:36em;color:#d8efe0;font-size:17px}
+  .contact .cta-row{justify-content:center}
+  .contact .btn-primary{background:#fff;color:var(--green-dark)}
+  .contact .btn-primary:hover{background:var(--green-soft)}
+  .contact .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .contact .btn-ghost:hover{border-color:#fff;color:#fff}
+  .contact .small{font-size:14.5px;color:#bfe3cd;margin-top:16px}
+
+  footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14.5px}
+  footer a{font-weight:600}
+
+  /* sticky mobile bar */
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:10px;
+  }
+  .sticky-bar .btn{flex:1;min-height:50px;padding:11px 14px;font-size:15.5px}
+  @media(min-width:760px){ .sticky-bar{display:none} }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span>Rajahmundry &middot; Small businesses kosam</span>
+    <div class="hero-grid">
+      <div>
+        <h1>Customer enquiry <span class="hl">okkati kuda miss avvakandi</span> andi.</h1>
+        <p class="intro">Namaste andi, nenu <strong>Tej</strong> — Rajahmundry nunchi B.Tech student ni. Coaching institutes, clinics, salons, gyms, cafes lanti small businesses kosam <strong>AI enquiry assistant</strong> setup chesthanu.</p>
+        <ul class="promise">
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Customers ki <strong>Telugu + English</strong> lo instant answers — price, timings, location, anni.</span></li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Serious enquiry vasthe, customer <strong>peru + phone number</strong> meeku reach avuthundhi.</span></li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Shop close ayyina, <strong>night time ayyina</strong> — enquiries miss avavu.</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demos">Live demos chudandi
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#packages">Packages &amp; prices</a>
+        </div>
+        <p class="cta-note">First 3 clients ki founding price &middot; 7 days lo setup</p>
+      </div>
+
+      <div>
+        <div class="phone" aria-label="Sample chat: customer question, assistant answer, enquiry reaching the owner">
+          <div class="phone-head">
+            <div class="avatar" aria-hidden="true">A</div>
+            <div>
+              <div class="name">Mee Business Assistant</div>
+              <div class="sub">&#9679; Online — ventane reply isthundhi</div>
+            </div>
+          </div>
+          <div class="chat">
+            <div class="bubble customer">Namaste andi, fees entha? Batch timings kuda cheppandi.<span class="when">9:42 PM</span></div>
+            <div class="bubble assistant">Namaste andi! Fees course batti untayi. Morning batch 7–9, evening batch 5–7. Mee peru, phone number isthe full details tho owner meeku call chestharu.<span class="when">9:42 PM</span></div>
+            <div class="bubble customer">Na peru Ravi, number 98XXX XXXXX<span class="when">9:43 PM</span></div>
+          </div>
+          <div class="owner-card">
+            <div class="tag">Owner ki vachina enquiry</div>
+            <p><strong>Ravi</strong> &middot; 98XXX XXXXX<br>Fees + batch timings gurinchi adigaru. Repu morning call cheyyandi andi.</p>
+          </div>
+        </div>
+        <p class="sample-note">Idhi sample chat andi — mee business details tho ila ne untundhi.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Roju ade questions, ade answers — time antha akkade pothundhi</h2>
+      <p>Customer adigevi mostly ive andi:</p>
+    </div>
+    <div class="chips" aria-label="Customers roju adige common questions">
+      <span class="chip">&ldquo;Price entha andi?&rdquo;</span>
+      <span class="chip">&ldquo;Timings enti?&rdquo;</span>
+      <span class="chip">&ldquo;Location ekkada?&rdquo;</span>
+      <span class="chip">&ldquo;Offer undha?&rdquo;</span>
+      <span class="chip">&ldquo;Appointment dorukuthundha?&rdquo;</span>
+      <span class="chip">&ldquo;Home service undha?&rdquo;</span>
+    </div>
+    <div class="problem-grid">
+      <div class="problem">
+        <div class="num">1</div>
+        <h3>Repeat questions</h3>
+        <p>Price, timings, location — rojuki chala sarlu ade answers cheppalsi vasthundhi. Meeru busy unnapudu reply late avuthundhi.</p>
+      </div>
+      <div class="problem">
+        <div class="num">2</div>
+        <h3>Miss ayye enquiries</h3>
+        <p>Shop close ayyaka leda night time enquiry vasthe, reply ivvalekapothe customer vere chotiki vellipotharu.</p>
+      </div>
+      <div class="problem">
+        <div class="num">3</div>
+        <h3>Peru, number miss</h3>
+        <p>Interest unna customer peru, number teesukokapothe follow-up cheyyalemu. Enquiry akkade aagipothundhi.</p>
+      </div>
+    </div>
+    <p class="problem-close">Assistant ee moodu panulu chesthundhi andi — <strong>ventane answer isthundhi, peru + number teesukuntundhi, enquiry meeku pampisthundhi.</strong> Meeru just serious customers tho matladithe chalu.</p>
+  </div>
+</section>
+
+<!-- ============ DEMOS ============ -->
+<section id="demos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Live demos — open chesi, meeru adigi chudandi</h2>
+      <p>Kindha moodu sample businesses kosam ready chesina demos andi. Customer laga question adagandi, assistant ela answer isthundho, enquiry owner ki ela vasthundho chudandi.</p>
+    </div>
+    <div class="demo-grid">
+
+      <article class="demo coaching">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+        </div>
+        <h3>Coaching Institute</h3>
+        <p class="for">Coaching centers, academies, tuition institutes kosam.</p>
+        <p class="asks">CUSTOMERS ADIGEVI</p>
+        <ul>
+          <li>&ldquo;Fees entha andi?&rdquo;</li>
+          <li>&ldquo;Batch timings enti?&rdquo;</li>
+          <li>&ldquo;Demo class undha?&rdquo;</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn" href="https://tejraghuveer.dpdns.org/demo/coaching.html" target="_blank" rel="noopener">Coaching demo try cheyyandi</a>
+      </article>
+
+      <article class="demo clinic">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.7 1.2 6 3.5C14.3 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9z"/></svg>
+        </div>
+        <h3>Skin &amp; Hair Clinic</h3>
+        <p class="for">Skin, hair, cosmetology clinics kosam.</p>
+        <p class="asks">CUSTOMERS ADIGEVI</p>
+        <ul>
+          <li>&ldquo;PRP price entha?&rdquo;</li>
+          <li>&ldquo;Offer undha andi?&rdquo;</li>
+          <li>&ldquo;Appointment ela book cheyyali?&rdquo;</li>
+        </ul>
+        <p class="clinic-note"><strong>Note andi:</strong> assistant appointment, prices, timings questions ke matrame — medical advice / diagnosis ivvadhu.</p>
+        <div class="spacer"></div>
+        <a class="btn" href="https://tejraghuveer.dpdns.org/demo/clinic.html" target="_blank" rel="noopener">Clinic demo try cheyyandi</a>
+      </article>
+
+      <article class="demo salon">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9L20 20M8.1 16.1L20 4"/></svg>
+        </div>
+        <h3>Beauty Studio</h3>
+        <p class="for">Salons, beauty studios, makeup artists kosam.</p>
+        <p class="asks">CUSTOMERS ADIGEVI</p>
+        <ul>
+          <li>&ldquo;Bridal makeover price entha?&rdquo;</li>
+          <li>&ldquo;Packages em unnayi?&rdquo;</li>
+          <li>&ldquo;Home service undha?&rdquo;</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn" href="https://tejraghuveer.dpdns.org/demo/salon.html" target="_blank" rel="noopener">Beauty studio demo try cheyyandi</a>
+      </article>
+
+    </div>
+    <p class="demo-note">Note andi: ee demos lo unnavi <strong>sample data</strong> — prices, peru anni example kosame. Mee business ki aithe mee original details tho ne setup chesthanu. Gym, cafe, leda vere business ayina kuda same assistant mee details tho ready avuthundhi.</p>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Packages — founding price, first 3 clients kosame</h2>
+      <p>Nenu ippude business clients teesukuntunnanu kabatti, first 3 clients ki ee takkuva price andi. Tarvatha price periguthundhi.</p>
+    </div>
+    <div class="pack-grid">
+
+      <article class="pack">
+        <h3>Starter</h3>
+        <p class="who">First time website + assistant start cheyyali anukune vallaki.</p>
+        <div class="price"><span class="amt">&#8377;2,999</span><span class="per">one-time</span></div>
+        <ul>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>1-page website mee business kosam</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>FAQ assistant — 30 questions varaku</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>WhatsApp + call buttons</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Enquiry form — peru + number meeku vasthundhi</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>7 days lo live &middot; 1 revision</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn btn-ghost" href="mailto:tejmotipalli@gmail.com?subject=Starter%20package%20gurinchi%20telusukovali">Starter gurinchi adagandi</a>
+      </article>
+
+      <article class="pack recommended">
+        <span class="rec-badge">Recommended</span>
+        <h3>Growth</h3>
+        <p class="who">Price list / menu / brochure tho full assistant kavali anukune vallaki.</p>
+        <div class="price"><span class="amt">&#8377;4,999</span><span class="per">one-time</span></div>
+        <ul>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Multi-section website (services, prices, gallery, contact)</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Assistant ki mee <strong>price list / menu / brochure</strong> train chesthanu</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Telugu + English</strong> rendu languages lo answers</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Lead capture — enquiry vasthe meeku notification</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>7 days lo live &middot; 2 revisions</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn btn-primary" href="mailto:tejmotipalli@gmail.com?subject=Growth%20package%20gurinchi%20telusukovali">Growth gurinchi adagandi</a>
+      </article>
+
+      <article class="pack">
+        <h3>Maintenance</h3>
+        <p class="who">Live ayyaka kuda tension lekunda undali anukune vallaki.</p>
+        <div class="price"><span class="amt">&#8377;999</span><span class="per">/ month</span></div>
+        <ul>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Price / offer / timing updates</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Assistant answers lo fixes</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Website uptime check</span></li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Chinna chinna changes anni cover avuthayi</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn btn-ghost" href="mailto:tejmotipalli@gmail.com?subject=Maintenance%20gurinchi%20telusukovali">Maintenance gurinchi adagandi</a>
+      </article>
+
+    </div>
+
+    <div class="terms">
+      <p><span class="mark">&#8377;</span><span><strong>Payment:</strong> 50% advance tho start chesthanu, migilina 50% delivery ayyaka. Anthe, hidden charges em levu.</span></p>
+      <p><span class="mark">&#10003;</span><span><strong>Domain / API costs</strong> mee peru meede untayi andi — website mee own property, naa daggara lock-in em undadhu.</span></p>
+      <p><span class="mark">!</span><span><strong>Separate ga quote chesthanu:</strong> WhatsApp Business API automation, payment gateway, custom CRM — ivi kavali ante mundu chepthanu, price kuda clear ga chepthanu.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALSO SERVICES ============ -->
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Inka nenu build chesedhi andi</h2>
+      <p>AI assistant eh main offer andi, kaani website leda software matrame kavali anna kuda nene build chesthanu. Mee requirement cheppandi, scope chusi clear ga price chepthanu.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <h3>Business website</h3>
+        <p>Shop, clinic, coaching, cafe — mee business ki online lo proper address. Services, prices, timings, location, call / WhatsApp buttons anni untayi.</p>
+        <p class="from"><span>Starting</span> &#8377;5,999</p>
+      </article>
+      <article class="svc">
+        <h3>Portfolio / personal website</h3>
+        <p>Students, job seekers, creators kosam — mee work, skills, projects anni okka link lo. Resume tho paatu pampadaniki ready ga untundhi.</p>
+        <p class="from"><span>Starting</span> &#8377;3,999</p>
+      </article>
+      <article class="svc">
+        <h3>Landing page</h3>
+        <p>Okka offer, okka course, okka event kosam single page — Instagram / WhatsApp nunchi vachina vallani enquiry ga marchadaniki.</p>
+        <p class="from"><span>Starting</span> &#8377;2,999</p>
+      </article>
+      <article class="svc">
+        <h3>Web app / dashboard / custom software</h3>
+        <p>Records, bookings, reports, admin panel lanti pani kosam mee requirement ki taggattu build chesthanu.</p>
+        <p class="from">Custom quote <span>— scope chusi chepthanu</span></p>
+      </article>
+    </div>
+    <p class="svc-note"><strong>Honest ga andi:</strong> ivi starting prices eh. Final price mee scope batti untundhi — pani start chese mundu clear ga chepthanu, madhyalo surprise charges undavu. Payment rule ikkada kuda ade: <strong>50% advance, 50% delivery ayyaka.</strong></p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>7 days lo live — process simple andi</h2>
+      <p>Meeru technical ga em cheyyalsina avasaram ledhu. Details ivvadam, answers check cheyyadam — anthe mee pani.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div class="day">Day 1</div>
+        <h3>Details collect chesthanu</h3>
+        <p>10-minute call lo mee services, prices, timings, location — anni note chesthanu. Price list / brochure unte photo pampithe chalu.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div class="day">Day 2–5</div>
+        <h3>Website + assistant setup</h3>
+        <p>Mee details tho website build chesi, assistant ki mee answers train chesthanu.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div class="day">Day 6</div>
+        <h3>Meeru answers check cheyyandi</h3>
+        <p>Assistant ichhe answers meeru chusi, tappu unte cheppandi — fix chesthanu. Mee approval lekunda live cheyyanu.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <div class="day">Day 7</div>
+        <h3>Live!</h3>
+        <p>Link meeku isthanu. Instagram bio, Google profile, shop board — ekkadaina pettukochu. Enquiries ravadam start avuthayi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section id="trust">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nenu evaru, enduku nammali?</h2>
+      <p>Frank ga chepthanu andi — nenu Rajahmundry B.Tech Data Science student ni. Ilanti assistants nenu already build chesi live pettanu, meeru ippude open chesi chudachu:</p>
+    </div>
+    <article class="identity">
+      <img src="https://tejraghuveer.dpdns.org/assets/profile.jpg" alt="Motipalli Tej Raghuveer photo" width="112" height="112" loading="lazy">
+      <div class="who">
+        <h3>Motipalli Tej Raghuveer</h3>
+        <p class="role">Rajahmundry &middot; B.Tech Data Science student</p>
+        <p>Agency kadhu andi, team ledhu — mee assistant build chesedhi nene, meeru matladedhi kuda direct ga naathone. Doubt vasthe nene answer chesthanu, madhyalo evaru undaru.</p>
+        <a class="btn btn-ghost" href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">Naa personal portfolio chudandi</a>
+      </div>
+    </article>
+    <div class="trust-grid">
+      <article class="trust">
+        <h3>SpeakPrep — voice assistant</h3>
+        <p>Telugu + English lo matlade voice assistant. Interview practice kosam build chesanu, ippudu live lo undhi — open chesi matladi chudandi.</p>
+        <a class="btn btn-ghost" href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener">SpeakPrep live demo chudandi</a>
+      </article>
+      <article class="trust">
+        <h3>StudyLens + naa portfolio</h3>
+        <p>Document chadivi, andulo nunchi answers iche assistant (StudyLens) kuda build chesanu. Naa projects anni naa portfolio lo unnayi.</p>
+        <a class="btn btn-ghost" href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">Naa portfolio chudandi</a>
+      </article>
+    </div>
+    <p class="honest"><strong>Honest ga okka mata andi:</strong> business clients ni nenu ippude teesukuntunnanu — anduke first 3 clients ki founding price. Fake reviews, fake client peru lu em pettanu. Mee business eh naa first works lo okati avuthundhi, anduke extra care tho chesthanu.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Meeku vache doubts — answers ikkade</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Total price entha avuthundhi andi?<span class="plus">+</span></summary>
+        <div class="ans">Starter <strong>&#8377;2,999</strong>, Growth <strong>&#8377;4,999</strong> — idhi first 3 clients ki founding price. 50% advance, 50% delivery ayyaka. Domain / API costs mee peru meede untayi, avi separate ga clear ga chepthanu. Maintenance kavali ante month ki <strong>&#8377;999</strong>.</div>
+      </details>
+      <details>
+        <summary>Enni days paduthundhi?<span class="plus">+</span></summary>
+        <div class="ans"><strong>7 days</strong> lo live chesthanu andi. Day 1 details, tarvatha setup, Day 6 meeru answers check cheyyadam, Day 7 live.</div>
+      </details>
+      <details>
+        <summary>Nenu em ivvali? Naaku technical ga teliyadhu.<span class="plus">+</span></summary>
+        <div class="ans">Technical ga em avasaram ledhu andi. Mee <strong>services, prices, timings, location</strong> cheppandi — price list / menu / brochure unte photo pampithe chalu. Migilina pani antha nadhe.</div>
+      </details>
+      <details>
+        <summary>Assistant ki answer teliyakapothe em avuthundhi?<span class="plus">+</span></summary>
+        <div class="ans">Tappu answer invent cheyyadhu andi. <strong>&ldquo;Ee vishayam owner ni adigi chepthanu&rdquo;</strong> ani honest ga cheppi, customer ki <strong>call / WhatsApp button</strong> chupisthundhi. Peru + number kuda teesukuntundhi, meeru tarvatha call cheyyachu.</div>
+      </details>
+      <details>
+        <summary>Customers Telugu lo adigithe?<span class="plus">+</span></summary>
+        <div class="ans">Growth package lo assistant <strong>Telugu + English</strong> rendu languages lo answer isthundhi andi. Customer eh language lo adigithe, ade language lo reply vasthundhi.</div>
+      </details>
+      <details>
+        <summary>Na business coaching / clinic / salon kadhu, ayina panikosthundha?<span class="plus">+</span></summary>
+        <div class="ans">Vasthundhi andi. Gym, cafe, boutique, repair shop — customers questions adige eh business ayina, mee details tho assistant ready avuthundhi. Demos sample kosame, mee business ki mee details eh use chesthanu.</div>
+      </details>
+      <details>
+        <summary>Website matrame kavala, AI assistant vadhu ante?<span class="plus">+</span></summary>
+        <div class="ans">Parledhu andi, website separate ga ne build chesthanu — business website <strong>&#8377;5,999</strong> nunchi, portfolio website <strong>&#8377;3,999</strong> nunchi, landing page <strong>&#8377;2,999</strong> nunchi start avuthayi. Tarvatha kavali anipisthe AI assistant appudu add cheyyachu.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h2>10-minute call lo matladadama andi?</h2>
+      <p>Mee business gurinchi cheppandi — mee kosam assistant ela panichesthundho, exact price entha avuthundho clear ga chepthanu. Nachakapothe no problem, pressure em undadhu.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:tejmotipalli@gmail.com?subject=AI%20enquiry%20assistant%20gurinchi%20matladali">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7L22 7"/></svg>
+          Email cheyyandi
+        </a>
+        <a class="btn btn-ghost" href="#demos">Mundu demo chudandi</a>
+      </div>
+      <p class="small">tejmotipalli@gmail.com &middot; Leda, nenu meeku WhatsApp lo message chesi unte, akkade reply ivvandi andi — akkade matladukundham.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Tej &middot; Rajahmundry &middot; AI enquiry assistants for small businesses<br>
+    <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">tejraghuveer.dpdns.org</a>
+  </div>
+</footer>
+
+<nav class="sticky-bar" aria-label="Quick actions">
+  <a class="btn btn-ghost" href="#demos">Demos chudandi</a>
+  <a class="btn btn-primary" href="mailto:tejmotipalli@gmail.com?subject=AI%20enquiry%20assistant%20gurinchi%20matladali">Email cheyyandi</a>
+</nav>
+
+</body>
+</html>
