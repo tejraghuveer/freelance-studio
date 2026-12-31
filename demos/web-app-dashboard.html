@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo: Web App Dashboard — Built by TEJ.</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #151A22;
+      --surface-alt: #1D2430;
+      --border: #29313D;
+      --text: #F1F5F9;
+      --muted: #A9B1BD;
+      --accent: #22C55E;
+      --warn: #FBBF24;
+      --info: #38BDF8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0B0D12;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+    .demo-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .demo-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .demo-bar-actions { display: flex; gap: 8px; }
+    .demo-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .demo-btn:hover { background: var(--surface-alt); }
+    .demo-btn--accent { background: var(--accent); border-color: var(--accent); color: #052E16; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+    .app-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: 14px; margin-bottom: 24px;
+    }
+    .app-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .stats { display: grid; gap: 14px; margin-bottom: 22px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .stat-value { margin-top: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fbtn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .fbtn.active {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: var(--accent);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { text-align: left; padding: 13px 20px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(11, 13, 18, 0.45);
+    }
+    tr:last-child td { border-bottom: 0; }
+    .status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .s-new { background: rgba(56, 189, 248, 0.14); color: var(--info); }
+    .s-pending { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+    .s-done { background: rgba(34, 197, 94, 0.14); color: var(--accent); }
+    .note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .note strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Demo preview banner">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-left">
+        <span class="demo-pill">Interactive Demo</span>
+        <span>Sample <strong>Web App / Enquiry Dashboard</strong> &middot; Sample data only</span>
+      </div>
+      <div class="demo-bar-actions">
+        <a href="../#services" class="demo-btn">&larr; Back to TEJ.</a>
+        <a href="../#contact" class="demo-btn demo-btn--accent">Scope a Web App</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="app-head">
+      <div>
+        <h1>Enquiry &amp; Booking Tracker</h1>
+        <p>Interactive UI preview showing how a custom admin dashboard helps businesses manage leads cleanly. Click any status button to update a row.</p>
+      </div>
+      <button type="button" id="reset-btn" class="demo-btn">Reset Sample Data</button>
+    </div>
+
+    <div class="stats" aria-live="polite">
+      <div class="stat"><div class="stat-label">Total Sample Enquiries</div><div class="stat-value" id="stat-total">0</div></div>
+      <div class="stat"><div class="stat-label">New</div><div class="stat-value" id="stat-new" style="color:var(--info)">0</div></div>
+      <div class="stat"><div class="stat-label">Follow-up</div><div class="stat-value" id="stat-pending" style="color:var(--warn)">0</div></div>
+      <div class="stat"><div class="stat-label">Confirmed</div><div class="stat-value" id="stat-done" style="color:var(--accent)">0</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong style="font-size:14.5px;">Recent Enquiries (Sample)</strong>
+        <div class="filters" role="group" aria-label="Filter enquiries by status">
+          <button type="button" class="fbtn active" data-filter="all">All</button>
+          <button type="button" class="fbtn" data-filter="new">New</button>
+          <button type="button" class="fbtn" data-filter="pending">Follow-up</button>
+          <button type="button" class="fbtn" data-filter="done">Confirmed</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Source</th>
+              <th>Request</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="note">
+      <strong>About this preview:</strong> All rows above are fictional sample data stored only in your browser session. Real custom web apps built by <strong>TEJ.</strong> connect to PostgreSQL / SQLite with FastAPI backends, authentication, and role-based access control.
+    </p>
+  </div>
+
+  <script>
+    const INITIAL = [
+      { id: 1, name: 'Ravi K. (Sample)', source: 'Website Form', request: 'Batch timings & fees', status: 'new' },
+      { id: 2, name: 'Sravani M. (Sample)', source: 'AI Assistant', request: 'Bridal package availability', status: 'pending' },
+      { id: 3, name: 'Kiran P. (Sample)', source: 'WhatsApp', request: 'Consultation booking', status: 'done' },
+      { id: 4, name: 'Ananya R. (Sample)', source: 'Website Form', request: 'Portfolio website quote', status: 'new' },
+      { id: 5, name: 'Suresh B. (Sample)', source: 'AI Assistant', request: 'Weekend appointment slot', status: 'pending' }
+    ];
+    const LABEL = { new: 'New', pending: 'Follow-up', done: 'Confirmed' };
+    const NEXT = { new: 'pending', pending: 'done', done: 'new' };
+
+    let items = INITIAL.map((x) => ({ ...x }));
+    let filter = 'all';
+
+    const render = () => {
+      const tbody = document.getElementById('rows');
+      tbody.innerHTML = '';
+      const visible = filter === 'all' ? items : items.filter((i) => i.status === filter);
+      visible.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${item.name}</strong></td>
+          <td style="color:var(--muted)">${item.source}</td>
+          <td>${item.request}</td>
+          <td><span class="status s-${item.status}">${LABEL[item.status]}</span></td>
+          <td><button type="button" class="demo-btn" data-id="${item.id}" style="padding:5px 10px;font-size:12px;">Mark ${LABEL[NEXT[item.status]]}</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('stat-total').textContent = items.length;
+      document.getElementById('stat-new').textContent = items.filter((i) => i.status === 'new').length;
+      document.getElementById('stat-pending').textContent = items.filter((i) => i.status === 'pending').length;
+      document.getElementById('stat-done').textContent = items.filter((i) => i.status === 'done').length;
+    };
+
+    document.getElementById('rows').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-id]');
+      if (!btn) return;
+      const item = items.find((i) => i.id === Number(btn.dataset.id));
+      if (item) {
+        item.status = NEXT[item.status];
+        render();
+      }
+    });
+
+    document.querySelectorAll('.fbtn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filter = btn.dataset.filter;
+        document.querySelectorAll('.fbtn').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      items = INITIAL.map((x) => ({ ...x }));
+      filter = 'all';
+      document.querySelectorAll('.fbtn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

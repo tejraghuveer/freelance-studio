@@ -1,692 +1,1121 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<meta name="description" content="Tej, Rajahmundry B.Tech student — small businesses kosam Telugu + English AI enquiry assistant. Customers ki instant answers, serious enquiries owner ki peru + number tho." />
-<link rel="icon" href="data:," />
-<title>Tej — AI Enquiry Assistant for Small Businesses, Rajahmundry</title>
-<style>
-  :root{
-    --bg:#f4f8f5;
-    --surface:#ffffff;
-    --ink:#14231b;
-    --muted:#4c5f55;
-    --line:#dce8df;
-    --green:#128c4b;
-    --green-dark:#0b6b38;
-    --green-soft:#e3f4e9;
-    --wa:#25d366;
-    --amber:#b45309;
-    --amber-soft:#fef3e2;
-    --blue:#2456c8; --blue-soft:#e8eefc;
-    --teal:#0e7c86; --teal-soft:#e2f3f4;
-    --rose:#c2437b; --rose-soft:#fbe9f1;
-    --radius:18px;
-    --shadow:0 10px 30px rgba(20,60,38,.08);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    font-size:17px;line-height:1.55;
-    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    -webkit-font-smoothing:antialiased;
-  }
-  @media(min-width:760px){ body{padding-bottom:0} }
-  a{color:var(--green-dark)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
-  p{margin:0}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:52px;padding:13px 24px;border-radius:999px;
-    font-weight:700;font-size:16.5px;text-decoration:none;border:2px solid transparent;
-    transition:background .15s ease,transform .15s ease;
-  }
-  .btn:active{transform:scale(.98)}
-  .btn-primary{background:var(--green);color:#fff}
-  .btn-primary:hover{background:var(--green-dark)}
-  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
-  .btn-ghost:hover{border-color:var(--green);color:var(--green-dark)}
-  .btn svg{flex:none}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0B0D12" />
 
-  /* ---------- Hero ---------- */
-  .hero{background:linear-gradient(180deg,#eaf5ee 0%,var(--bg) 100%);padding:34px 0 46px}
-  .pill{
-    display:inline-flex;align-items:center;gap:7px;background:var(--surface);
-    border:1px solid var(--line);border-radius:999px;padding:6px 14px;
-    font-size:14px;font-weight:600;color:var(--green-dark);
-  }
-  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--wa)}
-  .hero-grid{display:grid;gap:34px;margin-top:20px}
-  @media(min-width:900px){ .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center} }
-  .hero h1{font-size:clamp(32px,6.4vw,52px);font-weight:800}
-  .hero h1 .hl{color:var(--green-dark)}
-  .hero .intro{margin-top:16px;font-size:18.5px;color:var(--muted);max-width:34em}
-  .hero .intro strong{color:var(--ink)}
-  .promise{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
-  .promise li{display:flex;gap:11px;align-items:flex-start;font-size:16.5px}
-  .tick{
-    flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-soft);
-    display:grid;place-items:center;margin-top:1px;
-  }
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .cta-note{margin-top:13px;font-size:14.5px;color:var(--muted)}
+  <title>TEJ. — Independent Web &amp; Software Developer | Rajahmundry, India</title>
+  <meta name="description" content="Tej Raghuveer is an independent web and software developer based in Rajahmundry, India. I design and build modern websites, web applications, UI/UX designs, and AI-powered solutions for businesses and individuals." />
+  <meta name="author" content="Motipalli Tej Raghuveer" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://studio.tejraghuveer.dpdns.org/" />
 
-  /* chat mock */
-  .phone{
-    background:var(--surface);border:1px solid var(--line);border-radius:26px;
-    box-shadow:var(--shadow);padding:18px;max-width:430px;width:100%;margin:0 auto;
-  }
-  .phone-head{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid var(--line)}
-  .avatar{
-    width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;
-    display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;
-  }
-  .phone-head .name{font-weight:700;font-size:16px;line-height:1.25}
-  .phone-head .sub{font-size:13.5px;color:var(--green-dark);font-weight:600}
-  .chat{display:grid;gap:10px;padding-top:15px}
-  .bubble{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.45}
-  .bubble .when{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;text-align:right}
-  .bubble.customer{background:#eef2ef;border-bottom-left-radius:5px;justify-self:start}
-  .bubble.assistant{background:var(--green-soft);border-bottom-right-radius:5px;justify-self:end}
-  .owner-card{
-    margin-top:15px;background:#fff8ec;border:1px solid #f3dfba;border-radius:16px;padding:14px 16px;
-  }
-  .owner-card .tag{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
-  .owner-card p{font-size:15.5px;margin-top:5px}
-  .owner-card strong{color:var(--ink)}
-  .sample-note{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TEJ." />
+  <meta property="og:title" content="TEJ. — Independent Web &amp; Software Developer" />
+  <meta property="og:description" content="I build digital experiences, websites and software that solve real problems — for businesses and individuals. Based in Rajahmundry, India. Available remotely." />
+  <meta property="og:url" content="https://studio.tejraghuveer.dpdns.org/" />
+  <meta property="og:image" content="https://tejraghuveer.dpdns.org/assets/og-image.png" />
 
-  /* ---------- Sections ---------- */
-  section{padding:52px 0}
-  .sec-head{max-width:42em}
-  .sec-head h2{font-size:clamp(26px,4.6vw,36px);font-weight:800}
-  .sec-head p{margin-top:10px;color:var(--muted);font-size:17px}
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TEJ. — Independent Web &amp; Software Developer" />
+  <meta name="twitter:description" content="Modern websites, web applications, UI/UX design, and AI-powered solutions for businesses and individuals." />
+  <meta name="twitter:image" content="https://tejraghuveer.dpdns.org/assets/og-image.png" />
 
-  /* problem */
-  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-  .chip{
-    background:var(--surface);border:1px solid var(--line);border-radius:999px;
-    padding:8px 15px;font-size:15px;color:var(--muted);
-  }
-  .problem-grid{display:grid;gap:14px;margin-top:26px}
-  @media(min-width:760px){ .problem-grid{grid-template-columns:repeat(3,1fr)} }
-  .problem{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-  }
-  .problem .num{
-    width:34px;height:34px;border-radius:10px;background:var(--amber-soft);color:var(--amber);
-    display:grid;place-items:center;font-weight:800;font-size:16px;margin-bottom:13px;
-  }
-  .problem h3{font-size:18.5px;margin-bottom:7px}
-  .problem p{color:var(--muted);font-size:15.5px}
-  .problem-close{
-    margin-top:22px;background:var(--green-soft);border-radius:var(--radius);
-    padding:18px 22px;font-size:17px;
-  }
-  .problem-close strong{color:var(--green-dark)}
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
-  /* demos */
-  #demos{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .demo-grid{display:grid;gap:16px;margin-top:28px}
-  @media(min-width:860px){ .demo-grid{grid-template-columns:repeat(3,1fr)} }
-  .demo{
-    border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;
-    background:var(--surface);
-  }
-  .demo .icon{
-    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px;
-  }
-  .demo.coaching .icon{background:var(--blue-soft);color:var(--blue)}
-  .demo.clinic .icon{background:var(--teal-soft);color:var(--teal)}
-  .demo.salon .icon{background:var(--rose-soft);color:var(--rose)}
-  .demo h3{font-size:21px}
-  .demo .for{color:var(--muted);font-size:15.5px;margin-top:6px}
-  .demo .asks{margin-top:16px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-  .demo ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:7px}
-  .demo ul li{
-    background:var(--bg);border-radius:11px;padding:8px 13px;font-size:15px;
-  }
-  .demo .clinic-note{
-    margin-top:14px;background:var(--teal-soft);border-radius:11px;
-    padding:10px 13px;font-size:14px;color:var(--ink);
-  }
-  .demo .spacer{flex:1}
-  .demo .btn{width:100%;margin-top:20px}
-  .demo.coaching .btn{background:var(--blue);color:#fff}
-  .demo.clinic .btn{background:var(--teal);color:#fff}
-  .demo.salon .btn{background:var(--rose);color:#fff}
-  .demo .btn:hover{filter:brightness(.92)}
-  .demo-note{margin-top:18px;font-size:14.5px;color:var(--muted);text-align:center}
+  <!-- Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (technical labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  /* packages */
-  .pack-grid{display:grid;gap:16px;margin-top:28px;align-items:stretch}
-  @media(min-width:900px){ .pack-grid{grid-template-columns:repeat(3,1fr)} }
-  .pack{
-    background:var(--surface);border:1.5px solid var(--line);border-radius:22px;
-    padding:26px 24px;display:flex;flex-direction:column;position:relative;
-  }
-  .pack.recommended{border-color:var(--green);box-shadow:var(--shadow)}
-  .rec-badge{
-    position:absolute;top:-14px;left:24px;background:var(--green);color:#fff;
-    font-size:13px;font-weight:800;padding:5px 13px;border-radius:999px;letter-spacing:.02em;
-  }
-  .pack h3{font-size:19px}
-  .pack .who{color:var(--muted);font-size:15px;margin-top:5px;min-height:2.6em}
-  .price{margin-top:16px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-  .price .amt{font-size:38px;font-weight:800;letter-spacing:-.02em}
-  .price .per{color:var(--muted);font-size:15px;font-weight:600}
-  .pack ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15.5px}
-  .pack ul li{display:flex;gap:10px;align-items:flex-start}
-  .pack ul .tick{width:21px;height:21px}
-  .pack .spacer{flex:1}
-  .pack .btn{width:100%;margin-top:22px}
-  .terms{
-    margin-top:24px;background:var(--surface);border:1px solid var(--line);
-    border-radius:var(--radius);padding:20px 24px;display:grid;gap:9px;font-size:15.5px;color:var(--muted);
-  }
-  .terms strong{color:var(--ink)}
-  .terms p{display:flex;gap:10px}
-  .terms .mark{flex:none;color:var(--green-dark);font-weight:800}
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/styles.css" />
 
-  /* also services */
-  .svc-grid{display:grid;gap:14px;margin-top:28px}
-  @media(min-width:760px){ .svc-grid{grid-template-columns:repeat(2,1fr)} }
-  .svc{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;display:flex;flex-direction:column;gap:6px;
+  <!-- Structured Data (Individual Professional) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Motipalli Tej Raghuveer",
+    "alternateName": "Tej",
+    "jobTitle": "Independent Web & Software Developer",
+    "url": "https://studio.tejraghuveer.dpdns.org/",
+    "image": "https://tejraghuveer.dpdns.org/assets/profile.jpg",
+    "email": "mailto:tejmotipalli@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rajahmundry",
+      "addressRegion": "Andhra Pradesh",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Godavari Global University"
+    },
+    "sameAs": [
+      "https://tejraghuveer.dpdns.org/",
+      "https://github.com/tejraghuveer",
+      "https://www.linkedin.com/in/tej-motipalli-415027391"
+    ],
+    "knowsAbout": [
+      "Web Development",
+      "Web Applications",
+      "UI/UX Design",
+      "AI & Automation",
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "PostgreSQL"
+    ]
   }
-  .svc h3{font-size:19px}
-  .svc p{color:var(--muted);font-size:15.5px}
-  .svc .from{margin-top:auto;padding-top:12px;font-weight:800;color:var(--green-dark);font-size:17px}
-  .svc .from span{color:var(--muted);font-weight:600;font-size:14px}
-  .svc-note{
-    margin-top:18px;background:var(--green-soft);border-radius:var(--radius);
-    padding:16px 20px;font-size:15.5px;
-  }
-  .svc-note strong{color:var(--green-dark)}
-
-  /* process */
-  #process{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .steps{display:grid;gap:0;margin-top:30px}
-  @media(min-width:860px){ .steps{grid-template-columns:repeat(4,1fr);gap:16px} }
-  .step{position:relative;padding:0 0 26px 58px}
-  @media(min-width:860px){ .step{padding:0} }
-  .step .n{
-    position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;
-    background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;
-  }
-  @media(min-width:860px){ .step .n{position:static;margin-bottom:14px} }
-  .step:not(:last-child)::before{
-    content:"";position:absolute;left:20px;top:48px;bottom:2px;width:2px;background:var(--line);
-  }
-  @media(min-width:860px){ .step::before{display:none} }
-  .step .day{font-size:13.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green-dark)}
-  .step h3{font-size:18.5px;margin:4px 0 6px}
-  .step p{color:var(--muted);font-size:15.5px}
-
-  /* trust */
-  .trust-grid{display:grid;gap:16px;margin-top:28px}
-  @media(min-width:860px){ .trust-grid{grid-template-columns:1fr 1fr} }
-  .trust{
-    background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px;
-  }
-  .trust h3{font-size:20px}
-  .trust p{color:var(--muted);font-size:15.5px;margin-top:8px}
-  .trust .btn{margin-top:18px;min-height:48px;padding:11px 20px;font-size:15.5px}
-  .honest{
-    margin-top:16px;background:var(--amber-soft);border:1px solid #f3dfba;border-radius:var(--radius);
-    padding:20px 24px;font-size:16px;
-  }
-  .honest strong{color:var(--amber)}
-  .identity{
-    margin-top:28px;background:var(--surface);border:1px solid var(--line);
-    border-radius:22px;padding:26px 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;
-  }
-  .identity img{
-    width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;
-    border:3px solid var(--green-soft);
-  }
-  .identity .who{min-width:min(100%,280px);flex:1}
-  .identity h3{font-size:22px}
-  .identity .role{color:var(--green-dark);font-weight:700;font-size:15.5px;margin-top:3px}
-  .identity p{color:var(--muted);font-size:15.5px;margin-top:9px;max-width:38em}
-  .identity .btn{margin-top:16px;min-height:48px;padding:11px 20px;font-size:15.5px}
-
-  /* faq */
-  .faq-list{margin-top:26px;display:grid;gap:11px;max-width:780px}
-  details{
-    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px;
-  }
-  summary{
-    cursor:pointer;font-weight:700;font-size:16.5px;padding:17px 0;list-style:none;
-    display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;
-  }
-  summary::-webkit-details-marker{display:none}
-  summary .plus{
-    flex:none;width:28px;height:28px;border-radius:50%;background:var(--green-soft);
-    color:var(--green-dark);display:grid;place-items:center;font-size:19px;font-weight:700;
-    transition:transform .18s ease;
-  }
-  details[open] summary .plus{transform:rotate(45deg)}
-  details .ans{padding:0 0 18px;color:var(--muted);font-size:15.5px}
-  details .ans strong{color:var(--ink)}
-
-  /* contact */
-  .contact{
-    background:var(--green-dark);color:#fff;border-radius:26px;padding:38px 26px;text-align:center;
-  }
-  @media(min-width:760px){ .contact{padding:50px 40px} }
-  .contact h2{font-size:clamp(26px,4.6vw,36px);font-weight:800}
-  .contact p{margin:13px auto 0;max-width:36em;color:#d8efe0;font-size:17px}
-  .contact .cta-row{justify-content:center}
-  .contact .btn-primary{background:#fff;color:var(--green-dark)}
-  .contact .btn-primary:hover{background:var(--green-soft)}
-  .contact .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
-  .contact .btn-ghost:hover{border-color:#fff;color:#fff}
-  .contact .small{font-size:14.5px;color:#bfe3cd;margin-top:16px}
-
-  footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14.5px}
-  footer a{font-weight:600}
-
-  /* sticky mobile bar */
-  .sticky-bar{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;
-    background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
-    border-top:1px solid var(--line);
-    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    display:flex;gap:10px;
-  }
-  .sticky-bar .btn{flex:1;min-height:50px;padding:11px 14px;font-size:15.5px}
-  @media(min-width:760px){ .sticky-bar{display:none} }
-</style>
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="wrap">
-    <span class="pill"><span class="dot"></span>Rajahmundry &middot; Small businesses kosam</span>
-    <div class="hero-grid">
-      <div>
-        <h1>Customer enquiry <span class="hl">okkati kuda miss avvakandi</span> andi.</h1>
-        <p class="intro">Namaste andi, nenu <strong>Tej</strong> — Rajahmundry nunchi B.Tech student ni. Coaching institutes, clinics, salons, gyms, cafes lanti small businesses kosam <strong>AI enquiry assistant</strong> setup chesthanu.</p>
-        <ul class="promise">
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Customers ki <strong>Telugu + English</strong> lo instant answers — price, timings, location, anni.</span></li>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Serious enquiry vasthe, customer <strong>peru + phone number</strong> meeku reach avuthundhi.</span></li>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Shop close ayyina, <strong>night time ayyina</strong> — enquiries miss avavu.</span></li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#demos">Live demos chudandi
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#packages">Packages &amp; prices</a>
-        </div>
-        <p class="cta-note">First 3 clients ki founding price &middot; 7 days lo setup</p>
+  <!-- ============ 1. NAVBAR ============ -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="TEJ. Home">TEJ<span class="brand-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Start a Project</a>
       </div>
 
-      <div>
-        <div class="phone" aria-label="Sample chat: customer question, assistant answer, enquiry reaching the owner">
-          <div class="phone-head">
-            <div class="avatar" aria-hidden="true">A</div>
-            <div>
-              <div class="name">Mee Business Assistant</div>
-              <div class="sub">&#9679; Online — ventane reply isthundhi</div>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <svg id="nav-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="nav-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden>
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+    <a href="#home">Home <span aria-hidden="true">&rarr;</span></a>
+    <a href="#services">Services <span aria-hidden="true">&rarr;</span></a>
+    <a href="#projects">Projects <span aria-hidden="true">&rarr;</span></a>
+    <a href="#about">About <span aria-hidden="true">&rarr;</span></a>
+    <a href="#pricing">Pricing <span aria-hidden="true">&rarr;</span></a>
+    <a href="#faq">FAQ <span aria-hidden="true">&rarr;</span></a>
+    <a href="#contact">Contact <span aria-hidden="true">&rarr;</span></a>
+    <div class="mobile-menu-footer">
+      <a href="#contact" class="btn btn-primary btn-lg btn-full">Start a Project</a>
+      <p class="mobile-menu-meta">Rajahmundry, India &middot; Available remotely</p>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ============ 2. HERO SECTION ============ -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Independent Developer &middot; Available for Projects</span>
+          </div>
+
+          <h1 class="hero-title">
+            I build digital experiences, websites and software that <span class="accent">solve real problems.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I design and develop modern websites, powerful web applications and AI-powered solutions for businesses and individuals.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              Start a Project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn-secondary btn-lg">Explore My Work</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Rajahmundry, Andhra Pradesh, India
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              Remote availability &middot; India &amp; Worldwide
+            </span>
+          </div>
+        </div>
+
+        <!-- Subtle real-world interactive capability preview (sample chat from existing studio site) -->
+        <aside class="hero-panel" aria-label="Sample AI enquiry assistant workflow">
+          <div class="panel-bar">
+            <div class="panel-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="panel-label">enquiry-assistant.preview</span>
+            <span class="panel-status">
+              <span class="status-dot" aria-hidden="true"></span>Sample Demo
+            </span>
+          </div>
+          <div class="panel-body">
+            <span class="preview-label">Instant automated reply</span>
+            <div class="chat-preview">
+              <div class="chat-msg chat-msg--user">
+                Hi! What are the fees and batch timings?
+                <span class="chat-time">9:42 PM</span>
+              </div>
+              <div class="chat-msg chat-msg--bot">
+                Hello! Fees depend on the course. Morning batch is 7–9 AM and evening batch is 5–7 PM. Share your name and number and the owner will call you with full details.
+                <span class="chat-time">9:42 PM</span>
+              </div>
+              <div class="chat-msg chat-msg--user">
+                Ravi &middot; 98XXX XXXXX
+                <span class="chat-time">9:43 PM</span>
+              </div>
+            </div>
+            <div class="lead-snippet">
+              <div class="lead-snippet-head">
+                <span>Lead captured</span>
+                <span>Forwarded to owner</span>
+              </div>
+              <p><strong>Ravi</strong> &middot; 98XXX XXXXX — Asked about fees &amp; batch timings. Ready for follow-up.</p>
             </div>
           </div>
-          <div class="chat">
-            <div class="bubble customer">Namaste andi, fees entha? Batch timings kuda cheppandi.<span class="when">9:42 PM</span></div>
-            <div class="bubble assistant">Namaste andi! Fees course batti untayi. Morning batch 7–9, evening batch 5–7. Mee peru, phone number isthe full details tho owner meeku call chestharu.<span class="when">9:42 PM</span></div>
-            <div class="bubble customer">Na peru Ravi, number 98XXX XXXXX<span class="when">9:43 PM</span></div>
+          <div class="panel-foot">
+            <span>Illustrative sample chat</span>
+            <a href="#projects">Try live demos &rarr;</a>
           </div>
-          <div class="owner-card">
-            <div class="tag">Owner ki vachina enquiry</div>
-            <p><strong>Ravi</strong> &middot; 98XXX XXXXX<br>Fees + batch timings gurinchi adigaru. Repu morning call cheyyandi andi.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 3. SERVICES ============ -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 &middot; Services</span>
+          <h2 class="section-title">Focused development services, built directly by me.</h2>
+          <p class="section-desc">From a clean personal portfolio to a custom web application or an AI enquiry assistant for your business — every project is scoped clearly and built end to end.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M2 9h20M7 14h4M7 17h7"/>
+              </svg>
+            </div>
+            <span class="service-num">SERVICE / 01</span>
+            <h3>Web Development</h3>
+            <p>Fast, responsive websites for businesses, startups, students, and creators that look sharp on every screen and turn visitors into enquiries.</p>
+            <ul class="deliverables">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Business websites, landing pages &amp; personal portfolios</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Mobile-first responsive layout &amp; clean semantic code</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>SEO metadata, contact forms, call &amp; WhatsApp actions</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Deployment &amp; custom domain setup</span></li>
+            </ul>
+            <div class="service-foot">
+              <span class="service-price">From <strong>&#8377;2,999</strong></span>
+              <div class="service-actions">
+                <a href="demos/business-website.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">See example &nearr;</a>
+                <a href="#contact" class="btn btn-secondary btn-sm" data-select-service="Web Development">Discuss a Website</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+                <line x1="14" y1="4" x2="10" y2="20"/>
+              </svg>
+            </div>
+            <span class="service-num">SERVICE / 02</span>
+            <h3>Web Applications &amp; Software</h3>
+            <p>Full-stack web apps, dashboards, and internal tools designed around your actual workflow — with structured databases, authentication, and clean APIs.</p>
+            <ul class="deliverables">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>React / TypeScript frontends &amp; Python FastAPI backends</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>PostgreSQL / SQLite data modelling &amp; REST APIs</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Authentication, role-based access &amp; admin panels</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Testing, deployment &amp; source-code handover</span></li>
+            </ul>
+            <div class="service-foot">
+              <span class="service-price"><strong>Custom Quote</strong></span>
+              <div class="service-actions">
+                <a href="demos/web-app-dashboard.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">See example &nearr;</a>
+                <a href="#contact" class="btn btn-secondary btn-sm" data-select-service="Web Applications & Software">Scope a Web App</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                <circle cx="11" cy="11" r="2"/>
+              </svg>
+            </div>
+            <span class="service-num">SERVICE / 03</span>
+            <h3>UI/UX &amp; Web Design</h3>
+            <p>Clean, modern interface design focused on clear hierarchy, readable typography, and effortless mobile usability — built directly as working code.</p>
+            <ul class="deliverables">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Layout redesigns for outdated or cluttered websites</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Consistent colour, typography &amp; component systems</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Conversion-focused landing page structure</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Accessibility &amp; mobile responsiveness checks</span></li>
+            </ul>
+            <div class="service-foot">
+              <span class="service-price"><strong>Custom Quote</strong></span>
+              <div class="service-actions">
+                <a href="demos/portfolio-website.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">See example &nearr;</a>
+                <a href="#contact" class="btn btn-secondary btn-sm" data-select-service="UI/UX & Web Design">Plan a Redesign</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card service-card--featured">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+              </svg>
+            </div>
+            <span class="service-num">SERVICE / 04</span>
+            <h3>AI &amp; Automation</h3>
+            <p>Practical AI assistants and workflow automation grounded in your real business details — including Telugu + English enquiry assistants for local businesses.</p>
+            <ul class="deliverables">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>AI enquiry assistants trained on your prices &amp; FAQs</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Telugu + English responses &amp; lead capture flows</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Document Q&amp;A / RAG tools with source citations</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Safe fallback to call / WhatsApp when unsure</span></li>
+            </ul>
+            <div class="service-foot">
+              <span class="service-price">From <strong>&#8377;2,999</strong></span>
+              <div class="service-actions">
+                <a href="#projects" class="btn btn-ghost btn-sm">Try live demos &darr;</a>
+                <a href="#contact" class="btn btn-primary btn-sm" data-select-service="AI & Automation">Build an AI Solution</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Example Website Previews -->
+        <div class="service-demos" aria-labelledby="service-demos-title">
+          <div class="service-demos-head">
+            <h3 id="service-demos-title">Example websites you can preview right now</h3>
+            <span>Sample layouts &middot; fictional data for demonstration</span>
+          </div>
+          <div class="service-demos-grid">
+            <a href="demos/business-website.html" target="_blank" rel="noopener noreferrer" class="demo-preview-card">
+              <div class="mini-browser" aria-hidden="true">
+                <div class="mini-browser-bar">
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-url">demos/business-website.html</span>
+                </div>
+                <div class="mini-screen mini-screen--light">
+                  <span class="mini-kicker" style="color:#0F766E">Local Business</span>
+                  <span class="mini-title">Services, Timings &amp; Pricing</span>
+                  <div class="mini-bars"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="demo-preview-body">
+                <h4>Business Website Example</h4>
+                <p>Clean light-theme site with services, timings, pricing cards, and booking CTAs.</p>
+                <span class="demo-preview-link">Open interactive demo &nearr;</span>
+              </div>
+            </a>
+
+            <a href="demos/portfolio-website.html" target="_blank" rel="noopener noreferrer" class="demo-preview-card">
+              <div class="mini-browser" aria-hidden="true">
+                <div class="mini-browser-bar">
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-url">demos/portfolio-website.html</span>
+                </div>
+                <div class="mini-screen mini-screen--dark">
+                  <span class="mini-kicker" style="color:#38BDF8">Portfolio / UI</span>
+                  <span class="mini-title">Minimal Dark Showcase</span>
+                  <div class="mini-bars" style="grid-template-columns:repeat(2,1fr)"><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="demo-preview-body">
+                <h4>Portfolio Website Example</h4>
+                <p>Crisp personal site for students, creators, and professionals sharing projects &amp; resumes.</p>
+                <span class="demo-preview-link">Open interactive demo &nearr;</span>
+              </div>
+            </a>
+
+            <a href="demos/web-app-dashboard.html" target="_blank" rel="noopener noreferrer" class="demo-preview-card">
+              <div class="mini-browser" aria-hidden="true">
+                <div class="mini-browser-bar">
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-dot"></span>
+                  <span class="mini-browser-url">demos/web-app-dashboard.html</span>
+                </div>
+                <div class="mini-screen mini-screen--app">
+                  <span class="mini-kicker" style="color:#22C55E">Web App / Admin</span>
+                  <span class="mini-title">Enquiry &amp; Booking Tracker</span>
+                  <div class="mini-rows"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="demo-preview-body">
+                <h4>Web App Dashboard Example</h4>
+                <p>Interactive sample dashboard with live status filtering and lead updates in the browser.</p>
+                <span class="demo-preview-link">Open interactive demo &nearr;</span>
+              </div>
+            </a>
           </div>
         </div>
-        <p class="sample-note">Idhi sample chat andi — mee business details tho ila ne untundhi.</p>
       </div>
-    </div>
-  </div>
-</header>
+    </section>
 
-<!-- ============ PROBLEM ============ -->
-<section id="problem">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Roju ade questions, ade answers — time antha akkade pothundhi</h2>
-      <p>Customer adigevi mostly ive andi:</p>
-    </div>
-    <div class="chips" aria-label="Customers roju adige common questions">
-      <span class="chip">&ldquo;Price entha andi?&rdquo;</span>
-      <span class="chip">&ldquo;Timings enti?&rdquo;</span>
-      <span class="chip">&ldquo;Location ekkada?&rdquo;</span>
-      <span class="chip">&ldquo;Offer undha?&rdquo;</span>
-      <span class="chip">&ldquo;Appointment dorukuthundha?&rdquo;</span>
-      <span class="chip">&ldquo;Home service undha?&rdquo;</span>
-    </div>
-    <div class="problem-grid">
-      <div class="problem">
-        <div class="num">1</div>
-        <h3>Repeat questions</h3>
-        <p>Price, timings, location — rojuki chala sarlu ade answers cheppalsi vasthundhi. Meeru busy unnapudu reply late avuthundhi.</p>
-      </div>
-      <div class="problem">
-        <div class="num">2</div>
-        <h3>Miss ayye enquiries</h3>
-        <p>Shop close ayyaka leda night time enquiry vasthe, reply ivvalekapothe customer vere chotiki vellipotharu.</p>
-      </div>
-      <div class="problem">
-        <div class="num">3</div>
-        <h3>Peru, number miss</h3>
-        <p>Interest unna customer peru, number teesukokapothe follow-up cheyyalemu. Enquiry akkade aagipothundhi.</p>
-      </div>
-    </div>
-    <p class="problem-close">Assistant ee moodu panulu chesthundhi andi — <strong>ventane answer isthundhi, peru + number teesukuntundhi, enquiry meeku pampisthundhi.</strong> Meeru just serious customers tho matladithe chalu.</p>
-  </div>
-</section>
-
-<!-- ============ DEMOS ============ -->
-<section id="demos">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Live demos — open chesi, meeru adigi chudandi</h2>
-      <p>Kindha moodu sample businesses kosam ready chesina demos andi. Customer laga question adagandi, assistant ela answer isthundho, enquiry owner ki ela vasthundho chudandi.</p>
-    </div>
-    <div class="demo-grid">
-
-      <article class="demo coaching">
-        <div class="icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+    <!-- ============ 4. SELECTED PROJECTS ============ -->
+    <section id="projects" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 &middot; Selected Projects</span>
+          <h2 class="section-title">Real builds and interactive demos you can open today.</h2>
+          <p class="section-desc">Every project below is clearly labelled to distinguish independent software builds from interactive business assistant demos. No fabricated client work or placeholder metrics.</p>
         </div>
-        <h3>Coaching Institute</h3>
-        <p class="for">Coaching centers, academies, tuition institutes kosam.</p>
-        <p class="asks">CUSTOMERS ADIGEVI</p>
-        <ul>
-          <li>&ldquo;Fees entha andi?&rdquo;</li>
-          <li>&ldquo;Batch timings enti?&rdquo;</li>
-          <li>&ldquo;Demo class undha?&rdquo;</li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn" href="https://tejraghuveer.dpdns.org/demo/coaching.html" target="_blank" rel="noopener">Coaching demo try cheyyandi</a>
-      </article>
 
-      <article class="demo clinic">
-        <div class="icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.7 1.2 6 3.5C14.3 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9z"/></svg>
+        <div class="projects-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="demo" aria-pressed="false">Live Demos</button>
+            <button type="button" class="filter-btn" data-filter="independent" aria-pressed="false">Independent Projects</button>
+          </div>
+          <span id="project-count" class="panel-label" aria-live="polite">Showing 6 projects</span>
         </div>
-        <h3>Skin &amp; Hair Clinic</h3>
-        <p class="for">Skin, hair, cosmetology clinics kosam.</p>
-        <p class="asks">CUSTOMERS ADIGEVI</p>
-        <ul>
-          <li>&ldquo;PRP price entha?&rdquo;</li>
-          <li>&ldquo;Offer undha andi?&rdquo;</li>
-          <li>&ldquo;Appointment ela book cheyyali?&rdquo;</li>
-        </ul>
-        <p class="clinic-note"><strong>Note andi:</strong> assistant appointment, prices, timings questions ke matrame — medical advice / diagnosis ivvadhu.</p>
-        <div class="spacer"></div>
-        <a class="btn" href="https://tejraghuveer.dpdns.org/demo/clinic.html" target="_blank" rel="noopener">Clinic demo try cheyyandi</a>
-      </article>
 
-      <article class="demo salon">
-        <div class="icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9L20 20M8.1 16.1L20 4"/></svg>
+        <div class="projects-grid">
+          <!-- 1. Coaching AI Assistant -->
+          <article class="project-card" data-category="demo">
+            <div class="project-visual">
+              <span class="panel-label">AI Assistant</span>
+              <span class="badge badge-demo">Live Demo</span>
+            </div>
+            <div class="project-body">
+              <h3>Coaching AI Assistant</h3>
+              <p>Answers course fee, batch timing, and demo-class questions and collects student enquiries.</p>
+              <div class="project-tags">
+                <span class="tag">Telugu + English</span>
+                <span class="tag">Sample Data</span>
+              </div>
+              <div class="project-links">
+                <a href="https://tejraghuveer.dpdns.org/demo/coaching.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Try Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Clinic AI Assistant -->
+          <article class="project-card" data-category="demo">
+            <div class="project-visual">
+              <span class="panel-label">AI Assistant</span>
+              <span class="badge badge-demo">Live Demo</span>
+            </div>
+            <div class="project-body">
+              <h3>Clinic AI Assistant</h3>
+              <p>Handles pricing, timings, and appointment enquiries only &mdash; no medical advice or diagnosis.</p>
+              <div class="project-tags">
+                <span class="tag">Telugu + English</span>
+                <span class="tag">Sample Data</span>
+              </div>
+              <div class="project-links">
+                <a href="https://tejraghuveer.dpdns.org/demo/clinic.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Try Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Salon AI Assistant -->
+          <article class="project-card" data-category="demo">
+            <div class="project-visual">
+              <span class="panel-label">AI Assistant</span>
+              <span class="badge badge-demo">Live Demo</span>
+            </div>
+            <div class="project-body">
+              <h3>Salon AI Assistant</h3>
+              <p>Answers bridal package, pricing, and home-service questions for salons and beauty studios.</p>
+              <div class="project-tags">
+                <span class="tag">Telugu + English</span>
+                <span class="tag">Sample Data</span>
+              </div>
+              <div class="project-links">
+                <a href="https://tejraghuveer.dpdns.org/demo/salon.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Try Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Tej OS -->
+          <article class="project-card" data-category="independent">
+            <div class="project-visual">
+              <span class="panel-label">Portfolio</span>
+              <span class="badge badge-indie">Independent</span>
+            </div>
+            <div class="project-body">
+              <h3>Tej OS</h3>
+              <p>Personal developer identity and engineering portfolio space, live at tejraghuveer.dpdns.org.</p>
+              <div class="project-tags">
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://tejraghuveer.dpdns.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Portfolio &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. StudyLens -->
+          <article class="project-card" data-category="independent">
+            <div class="project-visual">
+              <span class="panel-label">Applied AI / RAG</span>
+              <span class="badge badge-indie">Independent</span>
+            </div>
+            <div class="project-body">
+              <h3>StudyLens</h3>
+              <p>Document Q&amp;A assistant that answers from study notes with page citations instead of guessing.</p>
+              <div class="project-tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Chroma</span>
+              </div>
+              <div class="project-links">
+                <a href="https://tejraghuveer.github.io/rag-assistant/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo &nearr;</a>
+                <a href="https://github.com/tejraghuveer/rag-assistant" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. SpeakPrep -->
+          <article class="project-card" data-category="independent">
+            <div class="project-visual">
+              <span class="panel-label">Voice AI</span>
+              <span class="badge badge-indie">Independent</span>
+            </div>
+            <div class="project-body">
+              <h3>SpeakPrep</h3>
+              <p>Telugu + English interview-practice voice agent built for the Sarvam Year-End Hackathon.</p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Sarvam STT/TTS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo &nearr;</a>
+                <a href="https://github.com/tejraghuveer/interview-practice-voice-agent" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Code</a>
+              </div>
+            </div>
+          </article>
         </div>
-        <h3>Beauty Studio</h3>
-        <p class="for">Salons, beauty studios, makeup artists kosam.</p>
-        <p class="asks">CUSTOMERS ADIGEVI</p>
-        <ul>
-          <li>&ldquo;Bridal makeover price entha?&rdquo;</li>
-          <li>&ldquo;Packages em unnayi?&rdquo;</li>
-          <li>&ldquo;Home service undha?&rdquo;</li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn" href="https://tejraghuveer.dpdns.org/demo/salon.html" target="_blank" rel="noopener">Beauty studio demo try cheyyandi</a>
-      </article>
 
-    </div>
-    <p class="demo-note">Note andi: ee demos lo unnavi <strong>sample data</strong> — prices, peru anni example kosame. Mee business ki aithe mee original details tho ne setup chesthanu. Gym, cafe, leda vere business ayina kuda same assistant mee details tho ready avuthundhi.</p>
-  </div>
-</section>
-
-<!-- ============ PACKAGES ============ -->
-<section id="packages">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Packages — founding price, first 3 clients kosame</h2>
-      <p>Nenu ippude business clients teesukuntunnanu kabatti, first 3 clients ki ee takkuva price andi. Tarvatha price periguthundhi.</p>
-    </div>
-    <div class="pack-grid">
-
-      <article class="pack">
-        <h3>Starter</h3>
-        <p class="who">First time website + assistant start cheyyali anukune vallaki.</p>
-        <div class="price"><span class="amt">&#8377;2,999</span><span class="per">one-time</span></div>
-        <ul>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>1-page website mee business kosam</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>FAQ assistant — 30 questions varaku</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>WhatsApp + call buttons</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Enquiry form — peru + number meeku vasthundhi</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>7 days lo live &middot; 1 revision</span></li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn btn-ghost" href="mailto:tejmotipalli@gmail.com?subject=Starter%20package%20gurinchi%20telusukovali">Starter gurinchi adagandi</a>
-      </article>
-
-      <article class="pack recommended">
-        <span class="rec-badge">Recommended</span>
-        <h3>Growth</h3>
-        <p class="who">Price list / menu / brochure tho full assistant kavali anukune vallaki.</p>
-        <div class="price"><span class="amt">&#8377;4,999</span><span class="per">one-time</span></div>
-        <ul>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Multi-section website (services, prices, gallery, contact)</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Assistant ki mee <strong>price list / menu / brochure</strong> train chesthanu</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><strong>Telugu + English</strong> rendu languages lo answers</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Lead capture — enquiry vasthe meeku notification</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>7 days lo live &middot; 2 revisions</span></li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn btn-primary" href="mailto:tejmotipalli@gmail.com?subject=Growth%20package%20gurinchi%20telusukovali">Growth gurinchi adagandi</a>
-      </article>
-
-      <article class="pack">
-        <h3>Maintenance</h3>
-        <p class="who">Live ayyaka kuda tension lekunda undali anukune vallaki.</p>
-        <div class="price"><span class="amt">&#8377;999</span><span class="per">/ month</span></div>
-        <ul>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Price / offer / timing updates</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Assistant answers lo fixes</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Website uptime check</span></li>
-          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b6b38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Chinna chinna changes anni cover avuthayi</span></li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn btn-ghost" href="mailto:tejmotipalli@gmail.com?subject=Maintenance%20gurinchi%20telusukovali">Maintenance gurinchi adagandi</a>
-      </article>
-
-    </div>
-
-    <div class="terms">
-      <p><span class="mark">&#8377;</span><span><strong>Payment:</strong> 50% advance tho start chesthanu, migilina 50% delivery ayyaka. Anthe, hidden charges em levu.</span></p>
-      <p><span class="mark">&#10003;</span><span><strong>Domain / API costs</strong> mee peru meede untayi andi — website mee own property, naa daggara lock-in em undadhu.</span></p>
-      <p><span class="mark">!</span><span><strong>Separate ga quote chesthanu:</strong> WhatsApp Business API automation, payment gateway, custom CRM — ivi kavali ante mundu chepthanu, price kuda clear ga chepthanu.</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ALSO SERVICES ============ -->
-<section id="services" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Inka nenu build chesedhi andi</h2>
-      <p>AI assistant eh main offer andi, kaani website leda software matrame kavali anna kuda nene build chesthanu. Mee requirement cheppandi, scope chusi clear ga price chepthanu.</p>
-    </div>
-    <div class="svc-grid">
-      <article class="svc">
-        <h3>Business website</h3>
-        <p>Shop, clinic, coaching, cafe — mee business ki online lo proper address. Services, prices, timings, location, call / WhatsApp buttons anni untayi.</p>
-        <p class="from"><span>Starting</span> &#8377;5,999</p>
-      </article>
-      <article class="svc">
-        <h3>Portfolio / personal website</h3>
-        <p>Students, job seekers, creators kosam — mee work, skills, projects anni okka link lo. Resume tho paatu pampadaniki ready ga untundhi.</p>
-        <p class="from"><span>Starting</span> &#8377;3,999</p>
-      </article>
-      <article class="svc">
-        <h3>Landing page</h3>
-        <p>Okka offer, okka course, okka event kosam single page — Instagram / WhatsApp nunchi vachina vallani enquiry ga marchadaniki.</p>
-        <p class="from"><span>Starting</span> &#8377;2,999</p>
-      </article>
-      <article class="svc">
-        <h3>Web app / dashboard / custom software</h3>
-        <p>Records, bookings, reports, admin panel lanti pani kosam mee requirement ki taggattu build chesthanu.</p>
-        <p class="from">Custom quote <span>— scope chusi chepthanu</span></p>
-      </article>
-    </div>
-    <p class="svc-note"><strong>Honest ga andi:</strong> ivi starting prices eh. Final price mee scope batti untundhi — pani start chese mundu clear ga chepthanu, madhyalo surprise charges undavu. Payment rule ikkada kuda ade: <strong>50% advance, 50% delivery ayyaka.</strong></p>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>7 days lo live — process simple andi</h2>
-      <p>Meeru technical ga em cheyyalsina avasaram ledhu. Details ivvadam, answers check cheyyadam — anthe mee pani.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="n">1</div>
-        <div class="day">Day 1</div>
-        <h3>Details collect chesthanu</h3>
-        <p>10-minute call lo mee services, prices, timings, location — anni note chesthanu. Price list / brochure unte photo pampithe chalu.</p>
+        <p class="projects-disclaimer">
+          <strong>More open-source builds:</strong> View <a href="https://github.com/tejraghuveer/restroos" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">RestroOS</a>, <a href="https://github.com/tejraghuveer/chat2study" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Chat2Study</a>, <a href="https://github.com/tejraghuveer/hakku" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Hakku</a>, and <a href="https://github.com/tejraghuveer/CrisisLens-AI" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">CrisisLens AI</a> on <a href="https://github.com/tejraghuveer" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub &nearr;</a>. Demo links use sample data &mdash; no fabricated client logos or reviews.
+        </p>
       </div>
-      <div class="step">
-        <div class="n">2</div>
-        <div class="day">Day 2–5</div>
-        <h3>Website + assistant setup</h3>
-        <p>Mee details tho website build chesi, assistant ki mee answers train chesthanu.</p>
+    </section>
+
+    <!-- ============ 5. WHO I WORK WITH ============ -->
+    <section id="audience">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 &middot; Who I Work With</span>
+          <h2 class="section-title">Built for growing businesses and ambitious individuals.</h2>
+          <p class="section-desc">Whether you run a local business that needs more enquiries or you are an individual launching your personal presence online, I tailor the solution to what you actually need.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <span class="eyebrow" style="margin-bottom:0">Category 01</span>
+            <h3>Businesses</h3>
+            <p>Practical digital tools that save time on repetitive enquiries, strengthen your online presence, and support your daily operations.</p>
+            <ul class="audience-list">
+              <li><span aria-hidden="true"></span>Small and medium businesses</li>
+              <li><span aria-hidden="true"></span>Startups building an MVP or web app</li>
+              <li><span aria-hidden="true"></span>Coaching institutes &amp; academies</li>
+              <li><span aria-hidden="true"></span>Clinics, salons &amp; beauty studios</li>
+              <li><span aria-hidden="true"></span>Gyms, cafes &amp; local service brands</li>
+            </ul>
+          </article>
+
+          <article class="audience-card">
+            <span class="eyebrow" style="margin-bottom:0">Category 02</span>
+            <h3>Individuals</h3>
+            <p>Clean, modern websites and custom builds that help you stand out online, showcase your work, and turn your ideas into software.</p>
+            <ul class="audience-list">
+              <li><span aria-hidden="true"></span>Students &amp; job seekers</li>
+              <li><span aria-hidden="true"></span>Working professionals</li>
+              <li><span aria-hidden="true"></span>Individuals needing portfolio websites</li>
+              <li><span aria-hidden="true"></span>Creators &amp; educators</li>
+              <li><span aria-hidden="true"></span>Entrepreneurs testing a new idea</li>
+            </ul>
+          </article>
+        </div>
       </div>
-      <div class="step">
-        <div class="n">3</div>
-        <div class="day">Day 6</div>
-        <h3>Meeru answers check cheyyandi</h3>
-        <p>Assistant ichhe answers meeru chusi, tappu unte cheppandi — fix chesthanu. Mee approval lekunda live cheyyanu.</p>
+    </section>
+
+    <!-- ============ 6. WHY WORK WITH ME ============ -->
+    <section id="why" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 &middot; Why Work With Me</span>
+          <h2 class="section-title">No agency layers. Just direct, reliable engineering.</h2>
+          <p class="section-desc">When you hire me, you work directly with the person designing, coding, and shipping your project.</p>
+        </div>
+
+        <div class="reasons-grid">
+          <article class="reason-card">
+            <div class="reason-index">01</div>
+            <h3>Direct communication</h3>
+            <p>You talk directly to the developer designing and building your project &mdash; no agency layers.</p>
+          </article>
+          <article class="reason-card">
+            <div class="reason-index">02</div>
+            <h3>Personalised &amp; responsive</h3>
+            <p>Tailored around your exact goal and built to work cleanly on phones, tablets, and desktops.</p>
+          </article>
+          <article class="reason-card">
+            <div class="reason-index">03</div>
+            <h3>Transparent pricing</h3>
+            <p>Clear scope, 50% advance / 50% on delivery, no hidden fees, and accounts stay in your own name.</p>
+          </article>
+          <article class="reason-card reason-card--highlight">
+            <div class="reason-index">04</div>
+            <h3>Ongoing support</h3>
+            <p>Optional monthly care for updates, fixes, and uptime checks after launch.</p>
+          </article>
+        </div>
       </div>
-      <div class="step">
-        <div class="n">4</div>
-        <div class="day">Day 7</div>
-        <h3>Live!</h3>
-        <p>Link meeku isthanu. Instagram bio, Google profile, shop board — ekkadaina pettukochu. Enquiries ravadam start avuthayi.</p>
+    </section>
+
+    <!-- ============ 7. WORKING PROCESS ============ -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 &middot; Working Process</span>
+          <h2 class="section-title">A clear five-step process from idea to launch.</h2>
+          <p class="section-desc">You do not need to be technical. Share your goals and details &mdash; I handle the structure, build, testing, and deployment.</p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="step-num">01</span>
+            <h3>Discovery</h3>
+            <p>We discuss your goals, target audience, services, timings, or software requirements in a short call or message thread.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">02</span>
+            <h3>Planning &amp; Design</h3>
+            <p>I confirm the scope, pricing, timeline, page structure, and key user flows before writing production code.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">03</span>
+            <h3>Development</h3>
+            <p>I build your website, web application, or AI assistant with clean code, responsive layouts, and real working integrations.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">04</span>
+            <h3>Testing &amp; Delivery</h3>
+            <p>You review the live preview and test answers or flows. After your approval and requested revisions, we launch cleanly.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">05</span>
+            <h3>Support</h3>
+            <p>After handover, I remain available for fixes, content updates, or ongoing maintenance whenever your business changes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 8. ABOUT ME ============ -->
+    <section id="about" class="section-alt">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo-card">
+            <div class="about-photo-wrap">
+              <img
+                id="about-profile-img"
+                src="https://tejraghuveer.dpdns.org/assets/profile.jpg"
+                alt="Portrait of Motipalli Tej Raghuveer, independent web and software developer"
+                width="320"
+                height="320"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-photo-caption">
+              <div>
+                <strong>Motipalli Tej Raghuveer</strong>
+                <span>Rajahmundry, Andhra Pradesh</span>
+              </div>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="eyebrow">06 &middot; About Me</span>
+            <h2>Independent developer. Direct accountability.</h2>
+            <p>
+              I'm <strong>Tej Raghuveer</strong>, an independent web and software developer based in <strong>Rajahmundry, Andhra Pradesh, India</strong>. I'm currently a 3rd-year <strong>B.Tech student (Computer Science / Data Science stream)</strong> at Godavari Global University.
+            </p>
+            <p>
+              I build modern websites, full-stack web applications, and practical AI-powered solutions &mdash; from cited RAG study assistants and Telugu + English voice agents to multi-tenant SaaS backends and business enquiry assistants. I care about clean interfaces, solid software foundations, and honest engineering that knows its limits.
+            </p>
+            <p>
+              I'm not an agency and I don't outsource your work to a hidden team. When we work together, I handle the planning, design, development, and support directly.
+            </p>
+
+            <div class="about-facts">
+              <div class="fact-item">
+                <div class="fact-label">Education</div>
+                <div class="fact-value">B.Tech Data Science (CSE), 3rd Year</div>
+              </div>
+              <div class="fact-item">
+                <div class="fact-label">Location</div>
+                <div class="fact-value">Rajahmundry, Andhra Pradesh, India</div>
+              </div>
+              <div class="fact-item">
+                <div class="fact-label">Work Mode</div>
+                <div class="fact-value">Remote &amp; Local Clients</div>
+              </div>
+              <div class="fact-item">
+                <div class="fact-label">Languages</div>
+                <div class="fact-value">English &amp; Telugu</div>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="https://tejraghuveer.dpdns.org/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                View Personal Portfolio &nearr;
+              </a>
+              <a href="https://github.com/tejraghuveer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                GitHub Profile &nearr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. TECHNOLOGY STACK ============ -->
+    <section id="stack">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">07 &middot; Technology Stack</span>
+          <h2 class="section-title">Tools genuinely used across my public projects.</h2>
+          <p class="section-desc">No buzzword soup or arbitrary skill bars &mdash; every technology listed here powers real code in my portfolio and GitHub repositories.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Frontend</h3>
+            <ul class="stack-list">
+              <li class="stack-pill">HTML5</li>
+              <li class="stack-pill">CSS3</li>
+              <li class="stack-pill">JavaScript</li>
+              <li class="stack-pill">TypeScript</li>
+              <li class="stack-pill">React</li>
+              <li class="stack-pill">PWA</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Backend</h3>
+            <ul class="stack-list">
+              <li class="stack-pill">Python</li>
+              <li class="stack-pill">FastAPI</li>
+              <li class="stack-pill">REST APIs</li>
+              <li class="stack-pill">JWT Auth</li>
+              <li class="stack-pill">RBAC</li>
+              <li class="stack-pill">SQLAlchemy</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Databases</h3>
+            <ul class="stack-list">
+              <li class="stack-pill">PostgreSQL</li>
+              <li class="stack-pill">Row-Level Security</li>
+              <li class="stack-pill">SQLite</li>
+              <li class="stack-pill">Chroma (Vector DB)</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Design</h3>
+            <ul class="stack-list">
+              <li class="stack-pill">Responsive UI</li>
+              <li class="stack-pill">UI Layout &amp; Hierarchy</li>
+              <li class="stack-pill">Component Systems</li>
+              <li class="stack-pill">Accessibility (a11y)</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Tools &amp; Deployment</h3>
+            <ul class="stack-list">
+              <li class="stack-pill">Git</li>
+              <li class="stack-pill">GitHub</li>
+              <li class="stack-pill">GitHub Actions CI</li>
+              <li class="stack-pill">Docker</li>
+              <li class="stack-pill">pytest</li>
+              <li class="stack-pill">Vitest</li>
+              <li class="stack-pill">Vercel</li>
+              <li class="stack-pill">GitHub Pages</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>AI &amp; Automation</h3>
+            <ul class="stack-list">
+              <li class="stack-pill">RAG Pipelines</li>
+              <li class="stack-pill">Embeddings</li>
+              <li class="stack-pill">LLM APIs</li>
+              <li class="stack-pill">Sarvam STT / TTS</li>
+              <li class="stack-pill">PyMuPDF</li>
+              <li class="stack-pill">Telugu + English Assistants</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. PRICING ============ -->
+    <section id="pricing" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">08 &middot; Pricing</span>
+          <h2 class="section-title">Clear pricing for AI assistants and custom builds.</h2>
+          <p class="section-desc">Founding prices below apply to my existing AI enquiry assistant packages for the first 3 business clients. Larger websites and software projects are quoted transparently based on scope.</p>
+        </div>
+
+        <!-- Existing AI Assistant Packages (Preserved exactly) -->
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="price-who">For businesses launching their first website and FAQ enquiry assistant.</p>
+            <div class="price-amount">
+              <span class="value">&#8377;2,999</span>
+              <span class="period">one-time</span>
+            </div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>1-page website for your business</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>FAQ assistant &mdash; up to 30 questions</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>WhatsApp + call buttons</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Enquiry form (name + phone sent to you)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Live in 7 days &middot; 1 revision</span></li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-full" data-select-service="Starter AI Assistant (₹2,999)">Choose Starter</a>
+          </article>
+
+          <article class="price-card price-card--recommended">
+            <span class="rec-tag">Recommended</span>
+            <h3>Growth</h3>
+            <p class="price-who">For businesses wanting a full assistant trained on their price list, menu, or brochure.</p>
+            <div class="price-amount">
+              <span class="value">&#8377;4,999</span>
+              <span class="period">one-time</span>
+            </div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Multi-section website (services, prices, gallery, contact)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Assistant trained on your <strong>price list / menu / brochure</strong></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Telugu + English</strong> answers</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Lead capture notifications for new enquiries</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Live in 7 days &middot; 2 revisions</span></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-full" data-select-service="Growth AI Assistant (₹4,999)">Choose Growth</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Maintenance</h3>
+            <p class="price-who">Ongoing care after launch so your site and assistant stay accurate.</p>
+            <div class="price-amount">
+              <span class="value">&#8377;999</span>
+              <span class="period">/ month</span>
+            </div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Price, offer &amp; timing updates</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Fixes to assistant answers</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Website uptime monitoring check</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Small content changes covered</span></li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-full" data-select-service="Maintenance (₹999/month)">Ask About Maintenance</a>
+          </article>
+        </div>
+
+        <!-- Websites & Custom Software -->
+        <div class="custom-pricing-head">
+          <h3>Websites &amp; Custom Software</h3>
+          <span>Starting prices &mdash; final quote confirmed after scoping</span>
+        </div>
+
+        <div class="custom-grid">
+          <article class="custom-card">
+            <h4>Landing Page</h4>
+            <p>Single-page site for one offer, course, or event &mdash; built to turn social traffic into enquiries.</p>
+            <span class="from">Starting &#8377;2,999</span>
+          </article>
+          <article class="custom-card">
+            <h4>Portfolio Website</h4>
+            <p>Personal website for students, job seekers, and creators showcasing work, skills, and projects.</p>
+            <span class="from">Starting &#8377;3,999</span>
+          </article>
+          <article class="custom-card">
+            <h4>Business Website</h4>
+            <p>Full online presence with services, pricing, timings, location, and call / WhatsApp actions.</p>
+            <span class="from">Starting &#8377;5,999</span>
+          </article>
+          <article class="custom-card">
+            <h4>Web Apps &amp; Software</h4>
+            <p>Dashboards, bookings, admin panels, APIs, and custom tools tailored to your workflow.</p>
+            <span class="from">Custom Quote</span>
+          </article>
+        </div>
+
+        <div class="pricing-terms">
+          <p><span class="term-mark">&#8377;</span><span><strong>Payment terms:</strong> 50% advance to start, remaining 50% on delivery. No hidden charges.</span></p>
+          <p><span class="term-mark">&#10003;</span><span><strong>Ownership:</strong> Domain and API costs stay in your own name &mdash; your website is your property with no lock-in.</span></p>
+          <p><span class="term-mark">!</span><span><strong>Quoted separately:</strong> WhatsApp Business API automation, payment gateway integration, and custom CRM features are scoped and priced upfront before work begins.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. FAQ ============ -->
+    <section id="faq">
+      <div class="container faq-layout">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">09 &middot; FAQ</span>
+          <h2 class="section-title">Common questions, straight answers.</h2>
+          <p class="section-desc">Everything you should know about pricing, timelines, ownership, maintenance, and how to start a project with me.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How much does a project cost?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">AI assistant packages are <strong>&#8377;2,999</strong> (Starter) and <strong>&#8377;4,999</strong> (Growth), with optional maintenance at <strong>&#8377;999/month</strong>. Websites start at <strong>&#8377;2,999</strong> (landing page), <strong>&#8377;3,999</strong> (portfolio), and <strong>&#8377;5,999</strong> (business site). Custom software is quoted after scoping.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does delivery take?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">Starter and Growth AI assistant packages go live in <strong>7 days</strong>. Custom websites and web apps receive a clear timeline upfront.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I get just a website without AI?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">Yes. I build standalone business websites, portfolios, landing pages, and web apps. You can add an AI assistant later if needed.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if the AI doesn't know an answer?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">It does not guess. It offers your call / WhatsApp options and captures the visitor's name and number for follow-up.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is monthly maintenance mandatory?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">No. Maintenance (<strong>&#8377;999/month</strong>) is optional. Your domain and accounts remain in your name either way.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I start a project?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">Use the form below or email <strong>tejmotipalli@gmail.com</strong>. We'll confirm scope and price before you pay the 50% advance.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. FINAL CTA & CONTACT ============ -->
+    <section id="contact" class="section-alt">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <span class="eyebrow">10 &middot; Start a Project</span>
+            <h2>Let's build something meaningful.</h2>
+            <p>Tell me about your website, web application, portfolio, or AI assistant idea. I'll respond directly with honest scope, timeline, and pricing &mdash; no pressure.</p>
+
+            <div class="contact-methods">
+              <div class="contact-row">
+                <div class="contact-row-info">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"/>
+                      <path d="M2 7l10 7L22 7"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-row-label">Email</div>
+                    <a href="mailto:tejmotipalli@gmail.com?subject=Project%20Enquiry" class="contact-row-value">tejmotipalli@gmail.com</a>
+                  </div>
+                </div>
+                <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-info">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-row-label">WhatsApp</div>
+                    <div class="contact-row-value">Reply to our thread or request via email</div>
+                  </div>
+                </div>
+                <a id="whatsapp-btn" href="#contact" class="btn btn-secondary btn-sm">WhatsApp</a>
+              </div>
+              <p id="whatsapp-status" class="form-disclaimer" hidden></p>
+            </div>
+
+            <p class="contact-note">
+              Based in Rajahmundry, Andhra Pradesh, India &middot; Available remotely for clients across India and worldwide.
+            </p>
+          </div>
+
+          <form id="enquiry-form" class="enquiry-form" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="enquiry-name">Your name <span class="req">*</span></label>
+                <input id="enquiry-name" name="name" type="text" placeholder="Ravi Kumar" autocomplete="name" required />
+                <span id="enquiry-name-error" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="enquiry-email">Email address <span class="req">*</span></label>
+                <input id="enquiry-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <span id="enquiry-email-error" class="field-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="enquiry-phone">Phone / WhatsApp (optional)</label>
+                <input id="enquiry-phone" name="phone" type="tel" placeholder="Optional for a quick callback" autocomplete="tel" />
+              </div>
+
+              <div class="field">
+                <label for="enquiry-type">Enquiring as</label>
+                <select id="enquiry-type" name="clientType">
+                  <option value="Business / Startup">Business / Startup</option>
+                  <option value="Individual / Student / Creator">Individual / Student / Creator</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-service">Service or package <span class="req">*</span></label>
+              <select id="enquiry-service" name="service" required>
+                <option value="">Select a service or package</option>
+                <option value="Web Development">Web Development (Starting &#8377;2,999)</option>
+                <option value="Web Applications & Software">Web Applications &amp; Software (Custom Quote)</option>
+                <option value="UI/UX & Web Design">UI/UX &amp; Web Design (Custom Quote)</option>
+                <option value="AI & Automation">AI &amp; Automation</option>
+                <option value="Starter AI Assistant (₹2,999)">Starter AI Assistant (&#8377;2,999)</option>
+                <option value="Growth AI Assistant (₹4,999)">Growth AI Assistant (&#8377;4,999)</option>
+                <option value="Maintenance (₹999/month)">Maintenance (&#8377;999/month)</option>
+              </select>
+              <span id="enquiry-service-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-message">Project details <span class="req">*</span></label>
+              <textarea id="enquiry-message" name="message" placeholder="Tell me what you want to build, any reference links, and your ideal timeline." required></textarea>
+              <span id="enquiry-message-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" id="enquiry-submit" class="btn btn-primary btn-lg btn-full">
+              Start a Project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+
+            <p class="form-disclaimer">
+              Submitting prepares an email directly to <strong>tejmotipalli@gmail.com</strong> (or posts to a configured form endpoint when connected in <code>assets/main.js</code>). No data is sent to any third party.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 13. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">TEJ<span class="brand-dot">.</span></a>
+          <p>Independent Web &amp; Software Developer in Rajahmundry, Andhra Pradesh, India. Building websites, web applications, and AI-powered solutions for businesses and individuals.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://github.com/tejraghuveer" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
+            <li><a href="https://www.linkedin.com/in/tej-motipalli-415027391" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a></li>
+            <li><a href="https://tejraghuveer.dpdns.org/" target="_blank" rel="noopener noreferrer">Personal Portfolio &nearr;</a></li>
+            <li><a href="mailto:tejmotipalli@gmail.com">tejmotipalli@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Motipalli Tej Raghuveer. All rights reserved.</span>
+        <span>Rajahmundry, India &middot; studio.tejraghuveer.dpdns.org</span>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ============ TRUST ============ -->
-<section id="trust">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Nenu evaru, enduku nammali?</h2>
-      <p>Frank ga chepthanu andi — nenu Rajahmundry B.Tech Data Science student ni. Ilanti assistants nenu already build chesi live pettanu, meeru ippude open chesi chudachu:</p>
-    </div>
-    <article class="identity">
-      <img src="https://tejraghuveer.dpdns.org/assets/profile.jpg" alt="Motipalli Tej Raghuveer photo" width="112" height="112" loading="lazy">
-      <div class="who">
-        <h3>Motipalli Tej Raghuveer</h3>
-        <p class="role">Rajahmundry &middot; B.Tech Data Science student</p>
-        <p>Agency kadhu andi, team ledhu — mee assistant build chesedhi nene, meeru matladedhi kuda direct ga naathone. Doubt vasthe nene answer chesthanu, madhyalo evaru undaru.</p>
-        <a class="btn btn-ghost" href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">Naa personal portfolio chudandi</a>
-      </div>
-    </article>
-    <div class="trust-grid">
-      <article class="trust">
-        <h3>SpeakPrep — voice assistant</h3>
-        <p>Telugu + English lo matlade voice assistant. Interview practice kosam build chesanu, ippudu live lo undhi — open chesi matladi chudandi.</p>
-        <a class="btn btn-ghost" href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener">SpeakPrep live demo chudandi</a>
-      </article>
-      <article class="trust">
-        <h3>StudyLens + naa portfolio</h3>
-        <p>Document chadivi, andulo nunchi answers iche assistant (StudyLens) kuda build chesanu. Naa projects anni naa portfolio lo unnayi.</p>
-        <a class="btn btn-ghost" href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">Naa portfolio chudandi</a>
-      </article>
-    </div>
-    <p class="honest"><strong>Honest ga okka mata andi:</strong> business clients ni nenu ippude teesukuntunnanu — anduke first 3 clients ki founding price. Fake reviews, fake client peru lu em pettanu. Mee business eh naa first works lo okati avuthundhi, anduke extra care tho chesthanu.</p>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Meeku vache doubts — answers ikkade</h2>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary>Total price entha avuthundhi andi?<span class="plus">+</span></summary>
-        <div class="ans">Starter <strong>&#8377;2,999</strong>, Growth <strong>&#8377;4,999</strong> — idhi first 3 clients ki founding price. 50% advance, 50% delivery ayyaka. Domain / API costs mee peru meede untayi, avi separate ga clear ga chepthanu. Maintenance kavali ante month ki <strong>&#8377;999</strong>.</div>
-      </details>
-      <details>
-        <summary>Enni days paduthundhi?<span class="plus">+</span></summary>
-        <div class="ans"><strong>7 days</strong> lo live chesthanu andi. Day 1 details, tarvatha setup, Day 6 meeru answers check cheyyadam, Day 7 live.</div>
-      </details>
-      <details>
-        <summary>Nenu em ivvali? Naaku technical ga teliyadhu.<span class="plus">+</span></summary>
-        <div class="ans">Technical ga em avasaram ledhu andi. Mee <strong>services, prices, timings, location</strong> cheppandi — price list / menu / brochure unte photo pampithe chalu. Migilina pani antha nadhe.</div>
-      </details>
-      <details>
-        <summary>Assistant ki answer teliyakapothe em avuthundhi?<span class="plus">+</span></summary>
-        <div class="ans">Tappu answer invent cheyyadhu andi. <strong>&ldquo;Ee vishayam owner ni adigi chepthanu&rdquo;</strong> ani honest ga cheppi, customer ki <strong>call / WhatsApp button</strong> chupisthundhi. Peru + number kuda teesukuntundhi, meeru tarvatha call cheyyachu.</div>
-      </details>
-      <details>
-        <summary>Customers Telugu lo adigithe?<span class="plus">+</span></summary>
-        <div class="ans">Growth package lo assistant <strong>Telugu + English</strong> rendu languages lo answer isthundhi andi. Customer eh language lo adigithe, ade language lo reply vasthundhi.</div>
-      </details>
-      <details>
-        <summary>Na business coaching / clinic / salon kadhu, ayina panikosthundha?<span class="plus">+</span></summary>
-        <div class="ans">Vasthundhi andi. Gym, cafe, boutique, repair shop — customers questions adige eh business ayina, mee details tho assistant ready avuthundhi. Demos sample kosame, mee business ki mee details eh use chesthanu.</div>
-      </details>
-      <details>
-        <summary>Website matrame kavala, AI assistant vadhu ante?<span class="plus">+</span></summary>
-        <div class="ans">Parledhu andi, website separate ga ne build chesthanu — business website <strong>&#8377;5,999</strong> nunchi, portfolio website <strong>&#8377;3,999</strong> nunchi, landing page <strong>&#8377;2,999</strong> nunchi start avuthayi. Tarvatha kavali anipisthe AI assistant appudu add cheyyachu.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="contact">
-      <h2>10-minute call lo matladadama andi?</h2>
-      <p>Mee business gurinchi cheppandi — mee kosam assistant ela panichesthundho, exact price entha avuthundho clear ga chepthanu. Nachakapothe no problem, pressure em undadhu.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:tejmotipalli@gmail.com?subject=AI%20enquiry%20assistant%20gurinchi%20matladali">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7L22 7"/></svg>
-          Email cheyyandi
-        </a>
-        <a class="btn btn-ghost" href="#demos">Mundu demo chudandi</a>
-      </div>
-      <p class="small">tejmotipalli@gmail.com &middot; Leda, nenu meeku WhatsApp lo message chesi unte, akkade reply ivvandi andi — akkade matladukundham.</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    Tej &middot; Rajahmundry &middot; AI enquiry assistants for small businesses<br>
-    <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">tejraghuveer.dpdns.org</a>
-  </div>
-</footer>
-
-<nav class="sticky-bar" aria-label="Quick actions">
-  <a class="btn btn-ghost" href="#demos">Demos chudandi</a>
-  <a class="btn btn-primary" href="mailto:tejmotipalli@gmail.com?subject=AI%20enquiry%20assistant%20gurinchi%20matladali">Email cheyyandi</a>
-</nav>
-
+  <script src="assets/main.js" defer></script>
 </body>
 </html>
