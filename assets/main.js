@@ -10,7 +10,7 @@
    */
   const CONFIG = {
     email: 'tejmotipalli@gmail.com',
-    whatsappNumber: '',
+    whatsappNumber: '919553322890',
     formEndpoint: ''
   };
 
