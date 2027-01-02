@@ -9,6 +9,7 @@
    */
   const CONFIG = {
     email: 'tejmotipalli@gmail.com',
+    whatsappNumber: '919553322890',
     formEndpoint: ''
   };
 
@@ -75,12 +76,17 @@
   /* ---------- Carry Selected Service / Package into Form ---------- */
   const serviceSelect = document.getElementById('enquiry-service');
   const emailLinks = document.querySelectorAll('.contact-copy a[href^="mailto:"]');
+  const waLink = document.getElementById('whatsapp-btn');
   const updateEmailSubject = () => {
     const service = serviceSelect.value;
     const subject = service ? 'TEJ. Studio enquiry — ' + service : 'TEJ. Studio Project Enquiry';
     emailLinks.forEach((link) => {
       link.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject);
     });
+    if (waLink && CONFIG.whatsappNumber) {
+      const waText = service ? "Hi Tej, I'd like to discuss " + service + " with TEJ. Studio." : "Hi Tej, I'd like to discuss a TEJ. Studio project.";
+      waLink.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(waText);
+    }
   };
   serviceSelect?.addEventListener('change', updateEmailSubject);
 
