@@ -2,15 +2,13 @@
   'use strict';
 
   /**
-   * Configuration — keep real values here without inventing placeholders.
-   * To enable direct backend form submissions (e.g., Formspree or Web3Forms),
-   * set formEndpoint to your HTTPS endpoint URL.
-   * To enable direct WhatsApp chat links, set whatsappNumber in international
-   * format without "+" or spaces (e.g., "91XXXXXXXXXX").
+   * Studio contact configuration.
+   * Set `formEndpoint` only after Tej approves a live submission destination (HTTPS).
+   * When empty, the form clearly directs visitors to their email app or copy action
+   * rather than simulating a sent submission.
    */
   const CONFIG = {
     email: 'tejmotipalli@gmail.com',
-    whatsappNumber: '',
     formEndpoint: ''
   };
 
@@ -47,17 +45,17 @@
       }
     });
 
-    window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 960px)').addEventListener('change', (e) => {
       if (e.matches) setMenuOpen(false);
     });
   }
 
-  /* ---------- Active Nav Highlight ---------- */
+  /* ---------- Active Navigation Link Highlight ---------- */
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   const navTargets = new Set(navLinks.map((link) => link.getAttribute('href')));
   const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
 
-  if ('IntersectionObserver' in window && trackedSections.length) {
+  if ('IntersectionObserver' in window && trackedSections.length && navLinks.length) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -69,130 +67,112 @@
           });
         });
       },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
     );
     trackedSections.forEach((section) => observer.observe(section));
   }
 
-  /* ---------- Project Filters ---------- */
-  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-  const projectCards = Array.from(document.querySelectorAll('.project-card'));
-  const projectCount = document.getElementById('project-count');
-
-  const applyFilter = (category) => {
-    let visible = 0;
-    projectCards.forEach((card) => {
-      const match = category === 'all' || card.dataset.category === category;
-      card.hidden = !match;
-      if (match) visible += 1;
-    });
-    if (projectCount) {
-      projectCount.textContent = `Showing ${visible} ${visible === 1 ? 'project' : 'projects'}`;
-    }
-    filterBtns.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.filter === category));
+  /* ---------- Carry Selected Service / Package into Form ---------- */
+  const serviceSelect = document.getElementById('enquiry-service');
+  const emailLinks = document.querySelectorAll('.contact-copy a[href^="mailto:"]');
+  const updateEmailSubject = () => {
+    const service = serviceSelect.value;
+    const subject = service ? 'TEJ. Studio enquiry — ' + service : 'TEJ. Studio Project Enquiry';
+    emailLinks.forEach((link) => {
+      link.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject);
     });
   };
+  serviceSelect?.addEventListener('change', updateEmailSubject);
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
-  });
-
-  if (projectCards.length) {
-    applyFilter('all');
-  }
-
-  /* ---------- Pre-select Service / Package in Enquiry Form ---------- */
-  const serviceSelect = document.getElementById('enquiry-service');
   const setServiceOption = (value) => {
     if (!serviceSelect || !value) return false;
-    const match = Array.from(serviceSelect.options).find((opt) => opt.value === value);
-    if (match) {
-      serviceSelect.value = match.value;
+    const exact = Array.from(serviceSelect.options).find((opt) => opt.value === value);
+    if (exact) {
+      serviceSelect.value = exact.value;
+      return true;
+    }
+    const lower = value.toLowerCase();
+    const fuzzy = Array.from(serviceSelect.options).find(
+      (opt) => opt.value && opt.value.toLowerCase().includes(lower)
+    );
+    if (fuzzy) {
+      serviceSelect.value = fuzzy.value;
       return true;
     }
     return false;
   };
 
-  // Support ?service=... handoff from demo pages
   const params = new URLSearchParams(window.location.search);
   const serviceParam = params.get('service');
   if (serviceParam) {
-    setServiceOption(serviceParam);
+    if (setServiceOption(serviceParam)) updateEmailSubject();
   }
 
   document.querySelectorAll('[data-select-service]').forEach((el) => {
     el.addEventListener('click', () => {
       const value = el.getAttribute('data-select-service');
-      setServiceOption(value);
-      const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      const messageField = document.getElementById('enquiry-message');
-      if (!isTouch && messageField && !messageField.value.trim()) {
-        messageField.focus({ preventScroll: true });
+      if (setServiceOption(value) && serviceSelect) {
+        serviceSelect.dispatchEvent(new Event('change'));
       }
     });
   });
 
-  /* ---------- Copy Email Helper ---------- */
-  const copyEmailBtn = document.getElementById('copy-email-btn');
+  /* ---------- Clipboard Helper ---------- */
   const copyText = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Fallback below
+      }
     }
     const ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
     ta.style.left = '-9999px';
     document.body.appendChild(ta);
-    ta.focus();
     ta.select();
     let ok = false;
-    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
     document.body.removeChild(ta);
     return ok;
   };
 
+  const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
+    copyEmailBtn.hidden = false;
     const defaultLabel = copyEmailBtn.textContent.trim();
     copyEmailBtn.addEventListener('click', async () => {
-      try {
-        const ok = await copyText(CONFIG.email);
-        copyEmailBtn.textContent = ok ? 'Copied' : CONFIG.email;
-      } catch (_) {
-        copyEmailBtn.textContent = CONFIG.email;
-      }
-      setTimeout(() => { copyEmailBtn.textContent = defaultLabel; }, 2200);
+      const ok = await copyText(CONFIG.email);
+      copyEmailBtn.textContent = ok ? 'Copied' : CONFIG.email;
+      setTimeout(() => {
+        copyEmailBtn.textContent = defaultLabel;
+      }, 2200);
     });
   }
 
-  /* ---------- WhatsApp Contact Integration ---------- */
-  const waBtn = document.getElementById('whatsapp-btn');
-  const waStatus = document.getElementById('whatsapp-status');
-
-  if (waBtn) {
-    if (CONFIG.whatsappNumber) {
-      const msg = encodeURIComponent("Hi Tej, I'd like to discuss a project.");
-      waBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
-      waBtn.target = '_blank';
-      waBtn.rel = 'noopener noreferrer';
-      waBtn.textContent = 'Message on WhatsApp';
-    } else {
-      waBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (waStatus) {
-          waStatus.hidden = false;
-          waStatus.textContent =
-            'WhatsApp number is not published on this site yet. If Tej already messaged you on WhatsApp, reply there — or email tejmotipalli@gmail.com to request a call or WhatsApp chat.';
-        }
-      });
-    }
-  }
-
-  /* ---------- Project Enquiry Form ---------- */
+  /* ---------- Project Enquiry Form (progressively enhanced) ---------- */
+  const draftHelperCard = document.getElementById('draft-helper-card');
   const form = document.getElementById('enquiry-form');
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('enquiry-submit');
+  const endpointNote = document.getElementById('form-endpoint-note');
+
+  // If a real endpoint is configured later, switch copy and primary button styling.
+  if (CONFIG.formEndpoint && submitBtn && endpointNote) {
+    const label = submitBtn.querySelector('.btn-label');
+    if (label) label.textContent = 'Send project enquiry';
+    submitBtn.classList.remove('btn-secondary');
+    submitBtn.classList.add('btn-primary');
+    endpointNote.innerHTML =
+      'Enquiries are reviewed directly by TEJ. Studio. We also remain reachable at <strong>tejmotipalli@gmail.com</strong>.';
+  }
 
   const clearFieldError = (id) => {
     const input = document.getElementById(id);
@@ -243,77 +223,88 @@
     }
   };
 
+  const isValidContact = (value) => {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailPattern.test(value)) return true;
+    // Allow digits and common phone punctuation only (reject letters mixed with digits)
+    const phoneCharsPattern = /^[+\d\s().-]+$/;
+    if (!phoneCharsPattern.test(value)) return false;
+    const digits = value.replace(/\D/g, '');
+    return digits.length >= 7 && digits.length <= 15;
+  };
+
   if (form) {
-    ['enquiry-name', 'enquiry-email', 'enquiry-service', 'enquiry-message'].forEach((id) => {
+    ['enquiry-name', 'enquiry-contact', 'enquiry-service', 'enquiry-message'].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', () => clearFieldError(id));
-        el.addEventListener('change', () => clearFieldError(id));
-      }
+      if (!el) return;
+      el.addEventListener('input', () => clearFieldError(id));
+      el.addEventListener('change', () => clearFieldError(id));
     });
 
+    // Discard an outdated mailto link whenever the visitor edits the draft.
+    const invalidateDraft = () => {
+      if (!CONFIG.formEndpoint && formStatus) formStatus.hidden = true;
+    };
+    form.addEventListener('input', invalidateDraft);
+    serviceSelect?.addEventListener('change', invalidateDraft);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (formStatus) formStatus.hidden = true;
 
       const name = document.getElementById('enquiry-name').value.trim();
-      const email = document.getElementById('enquiry-email').value.trim();
-      const phone = document.getElementById('enquiry-phone').value.trim();
-      const clientType = document.getElementById('enquiry-type').value;
+      const business = document.getElementById('enquiry-business').value.trim();
+      const contact = document.getElementById('enquiry-contact').value.trim();
       const service = document.getElementById('enquiry-service').value;
       const message = document.getElementById('enquiry-message').value.trim();
 
+      ['enquiry-name', 'enquiry-contact', 'enquiry-service', 'enquiry-message'].forEach(clearFieldError);
       let valid = true;
-      ['enquiry-name', 'enquiry-email', 'enquiry-service', 'enquiry-message'].forEach(clearFieldError);
 
       if (name.length < 2) {
         setFieldError('enquiry-name', 'Please enter your name.');
         valid = false;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setFieldError('enquiry-email', 'Please enter a valid email address.');
+      if (!isValidContact(contact)) {
+        setFieldError('enquiry-contact', 'Enter a valid email address or phone number.');
         valid = false;
       }
       if (!service) {
-        setFieldError('enquiry-service', 'Please choose a service or package.');
+        setFieldError('enquiry-service', 'Please select a service or package.');
         valid = false;
       }
-      if (message.length < 15) {
-        setFieldError('enquiry-message', 'Please share a brief description (at least 15 characters).');
+      if (message.length < 10) {
+        setFieldError('enquiry-message', 'Share a short project description (at least 10 characters).');
         valid = false;
       }
 
       if (!valid) {
-        showStatus('error', 'Please fix the highlighted fields before sending your enquiry.');
+        showStatus('error', 'Please review the highlighted fields before continuing.');
         const firstInvalid = form.querySelector('[aria-invalid="true"]');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      const subject = `Project Enquiry — ${service} (${name})`;
+      const subject = `TEJ. Studio Enquiry — ${service} (${name})`;
       const bodyLines = [
         `Name: ${name}`,
-        `Email: ${email}`,
-        phone ? `Phone / WhatsApp: ${phone}` : null,
-        `Enquiring as: ${clientType}`,
+        business ? `Business: ${business}` : null,
+        `Email / Phone: ${contact}`,
         `Service / Package: ${service}`,
         '',
-        'Project details:',
+        'Message:',
         message
       ].filter((line) => line !== null);
       const formattedBody = bodyLines.join('\n');
       const mailtoHref = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
 
-      /* Real endpoint submission when configured */
+      /* Real endpoint submission path (only used when CONFIG.formEndpoint is set) */
       if (CONFIG.formEndpoint) {
-        submitBtn.disabled = true;
         const submitLabel = submitBtn.querySelector('.btn-label');
         const originalText = submitLabel ? submitLabel.textContent : submitBtn.textContent;
-        if (submitLabel) {
-          submitLabel.textContent = 'Sending...';
-        } else {
-          submitBtn.textContent = 'Sending...';
-        }
+        submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Sending...';
+        showStatus('info', 'Sending your enquiry...');
+
         try {
           const response = await fetch(CONFIG.formEndpoint, {
             method: 'POST',
@@ -321,64 +312,71 @@
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: JSON.stringify({ name, email, phone, clientType, service, message, _subject: subject })
+            body: JSON.stringify({ name, business, contact, service, message, _subject: subject })
           });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
           form.reset();
-          showStatus('success', 'Thank you! Your enquiry has been sent. Tej will reply directly via email.');
+          updateEmailSubject();
+          showStatus(
+            'success',
+            'Thank you. Your enquiry was received by the form service. TEJ. Studio will review it and follow up with next steps.'
+          );
         } catch (_) {
+          // Keep user input intact on recoverable failure
           showStatus(
             'error',
-            `Could not send via the form endpoint right now. Please send directly to ${CONFIG.email} or open your email app below.`,
+            `Could not deliver your enquiry automatically right now. Your message is still in the form — you can try again, email ${CONFIG.email} directly, or copy it below.`,
             [
-              { label: 'Open Email Draft', href: mailtoHref, variant: 'btn-primary' },
+              { label: 'Open email app', href: mailtoHref, variant: 'btn-primary' },
               {
-                label: 'Copy Enquiry',
+                label: 'Copy enquiry',
                 onClick: async (evt) => {
-                  await copyText(`To: ${CONFIG.email}\nSubject: ${subject}\n\n${formattedBody}`);
-                  evt.target.textContent = 'Copied';
+                  const ok = await copyText(`To: ${CONFIG.email}\nSubject: ${subject}\n\n${formattedBody}`);
+                  evt.target.textContent = ok ? 'Copied' : 'Copy failed';
                 }
               }
             ]
           );
         } finally {
           submitBtn.disabled = false;
-          if (submitLabel) {
-            submitLabel.textContent = originalText;
-          } else {
-            submitBtn.textContent = originalText;
-          }
+          if (submitLabel) submitLabel.textContent = originalText;
         }
         return;
       }
 
-      /* Transparent mailto flow when no backend form endpoint is configured */
+      /* Transparent email-app fallback when no approved backend endpoint is connected */
       showStatus(
-        'success',
-        `Your enquiry is ready for ${CONFIG.email}. Direct web submission is not configured yet, so click "Open Email Draft" to send it from your email app (or copy the message below).`,
+        'info',
+        `Your draft is ready — it has not been sent yet. Click "Open email app" to review and send it from your email app to ${CONFIG.email}, or copy the message below.`,
         [
-          { label: 'Open Email Draft', href: mailtoHref, variant: 'btn-primary' },
+          { label: 'Open email app', href: mailtoHref, variant: 'btn-primary' },
           {
-            label: 'Copy Enquiry',
+            label: 'Copy enquiry',
             onClick: async (evt) => {
-              await copyText(`To: ${CONFIG.email}\nSubject: ${subject}\n\n${formattedBody}`);
-              evt.target.textContent = 'Copied';
+              const ok = await copyText(`To: ${CONFIG.email}\nSubject: ${subject}\n\n${formattedBody}`);
+              evt.target.textContent = ok ? 'Copied' : 'Copy failed';
             }
           }
         ]
       );
-      window.location.href = mailtoHref;
     });
+
+    // Reveal the optional draft-helper form only after its submit handler is attached.
+    if (draftHelperCard) draftHelperCard.hidden = false;
+    form.hidden = false;
   }
 
-  /* ---------- Profile Photo Fallback ---------- */
-  const profileImg = document.getElementById('about-profile-img');
-  if (profileImg) {
-    profileImg.addEventListener('error', () => {
-      const wrap = profileImg.closest('.about-photo-wrap');
+  /* ---------- Founder Portrait Fallback ---------- */
+  const founderImg = document.getElementById('founder-profile-img');
+  if (founderImg) {
+    founderImg.addEventListener('error', () => {
+      const wrap = founderImg.closest('.founder-photo-wrap');
       if (!wrap) return;
-      wrap.innerHTML =
-        '<div style="width:100%;height:100%;display:grid;place-items:center;font-family:var(--font-display);font-size:64px;font-weight:700;color:var(--accent);background:var(--surface-alt);">T.</div>';
+      wrap.innerHTML = '<div class="founder-fallback" aria-hidden="true">T.</div>';
     });
   }
 })();
